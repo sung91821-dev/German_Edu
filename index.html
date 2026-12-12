@@ -80,6 +80,18 @@
       display: flex; align-items: baseline; gap: 8px;
       border-bottom: 1px solid var(--border); padding-bottom: 6px; margin-bottom: 12px;
     }
+    .group { scroll-margin-top: 70px; }
+    .vindex { scroll-margin-top: 70px; margin-top: 16px; padding: 14px 16px; border: 1px solid var(--border); border-radius: 12px; background: rgba(127,127,127,0.06); }
+    .vindex-head { font-weight: 700; color: var(--text-strong); margin-bottom: 8px; }
+    .vindex-head small { color: var(--muted); font-weight: 400; font-size: 0.85rem; margin-left: 4px; }
+    .vindex-cat { margin-top: 8px; }
+    .vindex-name { font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; }
+    .vindex-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip { display: inline-block; padding: 5px 10px; border: 1px solid var(--border); border-radius: 999px; font-size: 0.88rem; color: inherit; text-decoration: none; }
+    .chip b { color: var(--primary); font-weight: 600; margin-left: 2px; }
+    .chip:hover { border-color: var(--primary); }
+    .vcat-title { margin-top: 36px; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.04em; color: var(--primary); }
+    .totop { margin-left: auto; font-size: 0.8rem; font-weight: 400; color: var(--muted); text-decoration: none; }
     .group h2 small { color: var(--muted); font-weight: 400; font-size: 0.9rem; }
 
     .card {
@@ -382,19 +394,92 @@ const SOFTEN = [
 ];
 
 const VOCAB_BASE = [
-  { title: '회사·업무', sub: 'Arbeit', items: [
-    { en: "die Firma", py: "디 피르마", ko: "회사", note: "die = 여성 명사. Unsere Firma …", ex: ["Unsere Firma ist in Deutschland.", "운저레 피르마 이스트 인 도이칠란트.", "저희 회사는 독일에 있습니다."] },
-    { en: "das Produkt", py: "다스 프로둑트", ko: "제품", note: "das = 중성. Das ist unser neues Produkt.", ex: ["Das ist unser neues Produkt.", "다스 이스트 운저 노이에스 프로둑트.", "이것이 저희 신제품입니다."] },
-    { en: "der Kunde", py: "데어 쿤데", ko: "고객", note: "der = 남성. Der Kunde ist zufrieden.", ex: ["Der Kunde ist sehr zufrieden.", "데어 쿤데 이스트 제어 추프리덴.", "고객이 매우 만족합니다."] },
-    { en: "die Besprechung", py: "디 베슈프레휭", ko: "회의", ex: ["Die Besprechung beginnt um zwei Uhr.", "디 베슈프레휭 베긴트 움 츠바이 우어.", "회의는 2시에 시작합니다."] },
-    { en: "die Präsentation", py: "디 프레젠타치온", ko: "발표", ex: ["Die Präsentation dauert zwanzig Minuten.", "디 프레젠타치온 다우어트 츠반치히 미누텐.", "발표는 20분 걸립니다."] },
-    { en: "der Preis", py: "데어 프라이스", ko: "가격", ex: ["Der Preis ist sehr gut.", "데어 프라이스 이스트 제어 구트.", "가격이 아주 좋습니다."] },
-    { en: "die Qualität", py: "디 크발리테트", ko: "품질", ex: ["Die Qualität ist sehr hoch.", "디 크발리테트 이스트 제어 호흐.", "품질이 매우 높습니다."] },
-    { en: "die Lieferzeit", py: "디 리퍼차이트", ko: "납기", ex: ["Die Lieferzeit beträgt vier Wochen.", "디 리퍼차이트 베트레크트 피어 보헨.", "납기는 4주입니다."] },
-    { en: "die Lösung", py: "디 뢰중", ko: "솔루션, 해결책", ex: ["Wir haben die passende Lösung für Sie.", "비어 하벤 디 파센데 뢰중 퓌어 지.", "고객님께 맞는 솔루션이 있습니다."] },
-    { en: "der Support", py: "데어 서포트", ko: "기술 지원", ex: ["Unser Support hilft Ihnen gern.", "운저 서포트 힐프트 이넨 게른.", "저희 지원팀이 기꺼이 도와드립니다."] },
+  { cat: '발표 기본', title: '발표·업무 공통 단어', sub: "Allgemein", items: [
+    { en: "die Tagesordnung", py: "디 타게스오르드눙", ko: "안건, 순서", ex: ["Ich zeige Ihnen kurz die Tagesordnung.", "이히 차이게 이넨 쿠르츠 디 타게스오르드눙.", "오늘 순서를 간단히 보여드리겠습니다."] },
+    { en: "der Überblick", py: "데어 위버블릭", ko: "개요", ex: ["Zuerst gebe ich Ihnen einen kurzen Überblick.", "추에어스트 게베 이히 이넨 아이넨 쿠르첸 위버블릭.", "먼저 짧게 개요를 말씀드리겠습니다."] },
+    { en: "das Ziel", py: "다스 칠", ko: "목표", ex: ["Unser Ziel ist weniger Stillstand.", "운저 칠 이스트 베니거 슈틸슈탄트.", "저희 목표는 가동 중단을 줄이는 것입니다."] },
+    { en: "der Meilenstein", py: "데어 마일렌슈타인", ko: "주요 단계", ex: ["Dieses Jahr haben wir einen wichtigen Meilenstein erreicht.", "디제스 야어 하벤 비어 아이넨 비히티겐 마일렌슈타인 에어라이히트.", "올해 중요한 단계에 도달했습니다."] },
+    { en: "das Arbeitsergebnis", py: "다스 아르바이츠에어게프니스", ko: "산출물, 결과물", ex: ["Das wichtigste Arbeitsergebnis ist ein Prototyp.", "다스 비히티히스테 아르바이츠에어게프니스 이스트 아인 프로토튑.", "가장 중요한 산출물은 시제품입니다."] },
+    { en: "der Stakeholder", py: "데어 스테이크홀더", ko: "이해관계자", ex: ["Wir brauchen die Meinung aller Stakeholder.", "비어 브라우헨 디 마이눙 알러 스테이크홀더.", "모든 이해관계자의 의견이 필요합니다."] },
+    { en: "der Zeitplan", py: "데어 차이트플란", ko: "일정", ex: ["Schauen wir uns den Zeitplan an.", "샤우엔 비어 운스 덴 차이트플란 안.", "일정을 한번 봅시다."] },
+    { en: "das Budget", py: "다스 뷔제", ko: "예산", ex: ["Das Projekt liegt im Budget.", "다스 프로옉트 리크트 임 뷔제.", "프로젝트는 예산 안에 있습니다."] },
+    { en: "das Ergebnis", py: "다스 에어게프니스", ko: "결과", ex: ["Das Ergebnis war besser als erwartet.", "다스 에어게프니스 바어 베서 알스 에어바르테트.", "결과가 예상보다 좋았습니다."] },
+    { en: "die Auswirkung", py: "디 아우스비르쿵", ko: "영향, 시사점", ex: ["Welche Auswirkungen hat das für unsere Kunden?", "벨혜 아우스비르쿵엔 하트 다스 퓌어 운저레 쿤덴?", "이것이 고객에게 어떤 영향을 줄까요?"] },
+    { en: "der Trend", py: "데어 트렌트", ko: "추세", ex: ["Dieser Trend geht nächstes Jahr weiter.", "디저 트렌트 게트 넥스테스 야어 바이터.", "이 추세는 내년에도 계속됩니다."] },
+    { en: "der Ansatz", py: "데어 안자츠", ko: "접근 방식", ex: ["Wir empfehlen einen schrittweisen Ansatz.", "비어 엠펠렌 아이넨 슈리트바이젠 안자츠.", "단계별 접근 방식을 추천합니다."] },
+    { en: "der Vorschlag", py: "데어 포어슐라크", ko: "제안", ex: ["Hier ist unser Vorschlag.", "히어 이스트 운저 포어슐라크.", "이것이 저희 제안입니다."] },
+    { en: "die Machbarkeit", py: "디 마흐바카이트", ko: "실현 가능성", ex: ["Wir prüfen noch die Machbarkeit.", "비어 프뤼펜 노흐 디 마흐바카이트.", "아직 실현 가능성을 검토 중입니다."] },
+    { en: "der Engpass", py: "데어 엥파스", ko: "병목, 걸림돌", ex: ["Der größte Engpass ist das alte Netzwerk.", "데어 그뢰스테 엥파스 이스트 다스 알테 네츠베어크.", "가장 큰 걸림돌은 오래된 네트워크입니다."] },
+    { en: "nachfassen", py: "나흐파센", ko: "후속 조치하다", ex: ["Ich fasse nächste Woche nach.", "이히 파세 넥스테 보헤 나흐.", "다음 주에 후속 연락드리겠습니다."] },
+    { en: "im Plan", py: "임 플란", ko: "계획대로", ex: ["Das Projekt ist im Plan.", "다스 프로옉트 이스트 임 플란.", "프로젝트는 계획대로 진행 중입니다."] },
+    { en: "die nächsten Schritte", py: "디 넥스텐 슈리테", ko: "다음 할 일", ex: ["Gehen wir die nächsten Schritte durch.", "게엔 비어 디 넥스텐 슈리테 두르히.", "다음 할 일들을 짚어 봅시다."] },
   ]},
-  { title: '자동화 제품', sub: 'Automatisierung', items: [
+  { cat: '발표 기본', title: '발표에 자주 쓰는 동사', sub: "Wichtige Verben", items: [
+    { en: "vorstellen", py: "포어슈텔렌", ko: "소개하다", ex: ["Heute stelle ich Ihnen unseren neuen Switch vor.", "호이테 슈텔레 이히 이넨 운저렌 노이엔 스위치 포어.", "오늘 저희 새 스위치를 소개해 드리겠습니다."] },
+    { en: "erklären", py: "에어클레렌", ko: "설명하다", ex: ["Ich erkläre Ihnen die wichtigsten Funktionen.", "이히 에어클레레 이넨 디 비히티히스텐 풍치오넨.", "가장 중요한 기능을 설명드리겠습니다."] },
+    { en: "zeigen", py: "차이겐", ko: "보여주다", ex: ["Diese Folie zeigt den Umsatz nach Region.", "디제 폴리에 차이크트 덴 움자츠 나흐 레기온.", "이 슬라이드는 지역별 매출을 보여줍니다."] },
+    { en: "vergleichen", py: "페어글라이혠", ko: "비교하다", ex: ["Vergleichen wir das alte und das neue Modell.", "페어글라이혠 비어 다스 알테 운트 다스 노이에 모델.", "구형과 신형 모델을 비교해 봅시다."] },
+    { en: "verbessern", py: "페어베선", ko: "개선하다", ex: ["Das Update verbessert die Stabilität des Netzwerks.", "다스 업데이트 페어베서트 디 슈타빌리테트 데스 네츠베르크스.", "이 업데이트는 네트워크 안정성을 개선합니다."] },
+    { en: "reduzieren", py: "레두치렌", ko: "줄이다", ex: ["Es reduziert die Verdrahtungszeit um fünfzig Prozent.", "에스 레두치어트 디 페어드라퉁스차이트 움 퓐프치히 프로첸트.", "배선 시간을 50% 줄여줍니다."] },
+    { en: "bieten", py: "비텐", ko: "제공하다", ex: ["Wir bieten Support direkt in Korea.", "비어 비텐 서포트 디렉트 인 코레아.", "한국 현지에서 지원을 제공합니다."] },
+    { en: "unterstützen", py: "운터슈튀첸", ko: "지원하다", ex: ["Der Switch unterstützt alle wichtigen Protokolle.", "데어 스위치 운터슈튀츠트 알레 비히티겐 프로토콜레.", "이 스위치는 모든 주요 프로토콜을 지원합니다."] },
+    { en: "sicherstellen", py: "지혀슈텔렌", ko: "보장하다", ex: ["Die Redundanz stellt eine hohe Verfügbarkeit sicher.", "디 레둔단츠 슈텔트 아이네 호에 페어퓌크바카이트 지혀.", "이중화가 높은 가용성을 보장합니다."] },
+    { en: "anbieten", py: "안비텐", ko: "제공하다, 제안하다", ex: ["Wir können Ihnen einen kostenlosen Test anbieten.", "비어 쾨넨 이넨 아이넨 코스텐로젠 테스트 안비텐.", "무료 테스트를 제공해 드릴 수 있습니다."] },
+    { en: "erreichen", py: "에어라이혠", ko: "달성하다", ex: ["Zusammen können wir dieses Ziel erreichen.", "추잠멘 쾨넨 비어 디제스 칠 에어라이혠.", "함께라면 이 목표를 달성할 수 있습니다."] },
+    { en: "erfordern", py: "에어포르데른", ko: "필요로 하다", ex: ["Diese Anwendung erfordert kurze Reaktionszeiten.", "디제 안벤둥 에어포르더트 쿠르체 레악치온스차이텐.", "이 용도에는 짧은 응답 시간이 필요합니다."] },
+    { en: "empfehlen", py: "엠펠렌", ko: "추천하다", ex: ["Ich empfehle Ihnen dieses Modell.", "이히 엠펠레 이넨 디제스 모델.", "이 모델을 추천드립니다."] },
+    { en: "sich konzentrieren auf", py: "지히 콘첸트리렌 아우프", ko: "~에 집중하다", ex: ["Heute konzentriere ich mich auf Cybersicherheit.", "호이테 콘첸트리레 이히 미히 아우프 사이버지혀하이트.", "오늘은 사이버 보안에 집중하겠습니다."] },
+  ]},
+  { cat: '발표 기본', title: '그래프·변화 말하기', sub: "Grafiken beschreiben", items: [
+    { en: "steigen", py: "슈타이겐", ko: "오르다, 증가하다", ex: ["Der Umsatz ist um fünfzehn Prozent gestiegen.", "데어 움자츠 이스트 움 퓐프첸 프로첸트 게슈티겐.", "매출이 15% 올랐습니다."] },
+    { en: "sinken", py: "징켄", ko: "떨어지다, 감소하다", ex: ["Die Kosten sind im letzten Quartal leicht gesunken.", "디 코스텐 진트 임 레츠텐 크바르탈 라이히트 게중켄.", "지난 분기 비용이 조금 줄었습니다."] },
+    { en: "sich verdoppeln", py: "지히 페어도펠른", ko: "두 배가 되다", ex: ["Die Nachfrage hat sich seit letztem Jahr verdoppelt.", "디 나흐프라게 하트 지히 자이트 레츠템 야어 페어도펠트.", "수요가 작년 이후 두 배가 되었습니다."] },
+    { en: "stabil bleiben", py: "슈타빌 블라이벤", ko: "안정적으로 유지되다", ex: ["Die Preise sind stabil geblieben.", "디 프라이제 진트 슈타빌 게블리벤.", "가격은 안정적으로 유지되었습니다."] },
+    { en: "der Höchststand", py: "데어 회히스트슈탄트", ko: "최고점", ex: ["Im März hatten die Bestellungen ihren Höchststand.", "임 메르츠 하텐 디 베슈텔룽엔 이렌 회히스트슈탄트.", "3월에 주문이 최고점이었습니다."] },
+    { en: "das Wachstum", py: "다스 박스툼", ko: "성장", ex: ["Wir erwarten starkes Wachstum in Asien.", "비어 에어바르텐 슈타르케스 박스툼 인 아지엔.", "아시아에서 큰 성장을 예상합니다."] },
+    { en: "die Prognose", py: "디 프로그노제", ko: "전망, 예측", ex: ["Die Prognose für nächstes Jahr ist positiv.", "디 프로그노제 퓌어 넥스테스 야어 이스트 포지티프.", "내년 전망은 긍정적입니다."] },
+    { en: "der Umsatz", py: "데어 움자츠", ko: "매출", ex: ["Der Umsatz hat einen Rekord erreicht.", "데어 움자츠 하트 아이넨 레코르트 에어라이히트.", "매출이 기록을 세웠습니다."] },
+    { en: "im Vergleich zu", py: "임 페어글라이히 추", ko: "~와 비교해", ex: ["Im Vergleich zum Vorjahr gibt es zehn Prozent mehr Aufträge.", "임 페어글라이히 춤 포어야어 깁트 에스 첸 프로첸트 메어 아우프트레게.", "작년과 비교해 주문이 10% 많습니다."] },
+    { en: "die x-Achse / die y-Achse", py: "디 익스 악세 / 디 윕실론 악세", ko: "가로축 / 세로축", ex: ["Die y-Achse zeigt die Stückzahl.", "디 윕실론 악세 차이크트 디 슈튁찰.", "세로축은 수량을 보여줍니다."] },
+  ]},
+  { cat: '발표 기본', title: '숫자·사양 말하기', sub: "Technische Daten", items: [
+    { en: "die technischen Daten", py: "디 테히니셴 다텐", ko: "사양", ex: ["Die technischen Daten finden Sie im Datenblatt.", "디 테히니셴 다텐 핀덴 지 임 다텐블라트.", "사양은 데이터시트에 있습니다."] },
+    { en: "die Abmessungen / die Breite", py: "디 압메숭엔 / 디 브라이테", ko: "치수 / 폭", ex: ["Das Modul ist nur sechs Millimeter breit.", "다스 모둘 이스트 누어 젝스 밀리메터 브라이트.", "이 모듈은 폭이 6mm밖에 안 됩니다."] },
+    { en: "das Gewicht", py: "다스 게비히트", ko: "무게", ex: ["Das Gewicht ist unter einem Kilo.", "다스 게비히트 이스트 운터 아이넴 킬로.", "무게는 1kg 미만입니다."] },
+    { en: "die Schutzart", py: "디 슈츠아르트", ko: "보호 등급 (IP20 / IP67)", ex: ["Die Schutzart ist IP67.", "디 슈츠아르트 이스트 이페 지벤운트제히치히.", "보호 등급은 IP67입니다."] },
+    { en: "der Temperaturbereich", py: "데어 템페라투어베라이히", ko: "온도 범위", ex: ["Der Temperaturbereich geht von minus vierzig bis siebzig Grad.", "데어 템페라투어베라이히 게트 폰 미누스 피어치히 비스 지프치히 그라트.", "온도 범위는 영하 40도에서 70도입니다."] },
+    { en: "die Vibration / der Schock", py: "디 비브라치온 / 데어 쇽", ko: "진동 / 충격", ex: ["Das Gerät ist robust gegen Vibration.", "다스 게레트 이스트 로부스트 게겐 비브라치온.", "이 장비는 진동에 강합니다."] },
+    { en: "die Leistungsaufnahme", py: "디 라이스퉁스아우프나메", ko: "소비 전력", ex: ["Das neue Modell hat eine geringere Leistungsaufnahme.", "다스 노이에 모델 하트 아이네 게링어레 라이스퉁스아우프나메.", "새 모델은 소비 전력이 더 낮습니다."] },
+    { en: "die Nennspannung / der Nennstrom", py: "디 넨슈파눙 / 데어 넨슈트롬", ko: "정격 전압 / 정격 전류", ex: ["Der Nennstrom beträgt sechs Ampere.", "데어 넨슈트롬 베트레크트 젝스 암페어.", "정격 전류는 6A입니다."] },
+    { en: "die MTBF", py: "디 엠테베에프", ko: "평균 고장 간격(MTBF)", ex: ["Die MTBF liegt über einer Million Stunden.", "디 엠테베에프 리크트 위버 아이너 밀리온 슈툰덴.", "MTBF가 100만 시간이 넘습니다."] },
+    { en: "die Millisekunde / die Mikrosekunde", py: "디 밀리제쿤데 / 디 미크로제쿤데", ko: "밀리초 / 마이크로초", ex: ["Die Reaktionszeit ist nur eine Millisekunde.", "디 레악치온스차이트 이스트 누어 아이네 밀리제쿤데.", "응답 시간은 1밀리초밖에 안 됩니다."] },
+    { en: "Prozent", py: "프로첸트", ko: "퍼센트", ex: ["Sie sparen dreißig Prozent Zeit.", "지 슈파렌 드라이시히 프로첸트 차이트.", "시간을 30% 절약합니다."] },
+    { en: "die Zulassung", py: "디 출라숭", ko: "인증 (UL, CE, ATEX)", ex: ["Das Produkt hat eine UL-Zulassung.", "다스 프로둑트 하트 아이네 우엘 출라숭.", "이 제품은 UL 인증이 있습니다."] },
+    { en: "die Norm", py: "디 노름", ko: "표준 (IEC, ISO)", ex: ["Unsere Produkte erfüllen internationale Normen.", "운저레 프로둑테 에어퓔렌 인터나치오날레 노르멘.", "저희 제품은 국제 표준을 충족합니다."] },
+    { en: "kompakt / schmal", py: "콤팍트 / 슈말", ko: "소형 / 슬림한", ex: ["Das neue Design ist sehr kompakt.", "다스 노이에 디자인 이스트 제어 콤팍트.", "새 디자인은 매우 소형입니다."] },
+  ]},
+  { cat: '발표 기본', title: '현장에서 바로 쓰는 표현', sub: "Nützliche Sätze", items: [
+    { en: "Ich erkläre kurz, wie es funktioniert.", py: "이히 에어클레레 쿠르츠, 비 에스 풍치오니어트", ko: "어떻게 작동하는지 설명드릴게요." },
+    { en: "Das ist unser neues Produkt.", py: "다스 이스트 운저 노이에스 프로둑트", ko: "이것이 저희 신제품입니다." },
+    { en: "Was ist Ihre Anwendung?", py: "바스 이스트 이레 안벤둥?", ko: "어떤 용도로 쓰시나요?" },
+    { en: "Wie viele Stück brauchen Sie?", py: "비 필레 슈튁 브라우헨 지?", ko: "몇 대(개) 필요하신가요?" },
+    { en: "Wann brauchen Sie es?", py: "반 브라우헨 지 에스?", ko: "언제 필요하신가요?" },
+    { en: "Ich schicke Ihnen das Angebot.", py: "이히 시케 이넨 다스 안게보트", ko: "견적서를 보내드리겠습니다." },
+    { en: "Ich prüfe das und melde mich.", py: "이히 프뤼페 다스 운트 멜데 미히", ko: "확인하고 다시 연락드릴게요." },
+    { en: "Haben Sie Fragen?", py: "하벤 지 프라겐?", ko: "질문 있으신가요?" },
+    { en: "Können Sie mir den Schaltplan schicken?", py: "쾨넨 지 미어 덴 샬트플란 시켄?", ko: "배선도를 보내주실 수 있나요?" },
+    { en: "Die Installation ist sehr einfach.", py: "디 인스탈라치온 이스트 제어 아인파흐", ko: "설치가 아주 쉽습니다." },
+    { en: "Es spart Platz im Schaltschrank.", py: "에스 슈파르트 플라츠 임 샬트슈랑크", ko: "제어반 공간을 절약합니다." },
+    { en: "Es reduziert Stillstandszeiten.", py: "에스 레두치어트 슈틸슈탄츠차이텐", ko: "가동 중단 시간을 줄여줍니다." },
+    { en: "Das Netzwerk ist vor Angriffen geschützt.", py: "다스 네츠베어크 이스트 포어 안그리펜 게쉬츠트", ko: "네트워크가 공격으로부터 보호됩니다." },
+    { en: "Das ist auf Lager.", py: "다스 이스트 아우프 라거", ko: "재고가 있습니다." },
+    { en: "Die Lieferzeit beträgt etwa vier Wochen.", py: "디 리퍼차이트 베트레크트 에트바 피어 보헨", ko: "납기는 약 4주입니다." },
+    { en: "Wir können nächste Woche vorbeikommen.", py: "비어 쾨넨 넥스테 보헤 포어바이코멘", ko: "다음 주에 현장 방문 가능합니다." },
+    { en: "Prüfen wir zuerst den Fehlercode.", py: "프뤼펜 비어 추에어스트 덴 펠러코데", ko: "먼저 에러 코드를 확인해 봅시다." },
+    { en: "Bitte schalten Sie zuerst den Strom ab.", py: "비테 샬텐 지 추에어스트 덴 슈트롬 압", ko: "먼저 전원을 꺼 주세요." },
+    { en: "Vielen Dank für Ihre Bestellung.", py: "필렌 당크 퓌어 이레 베슈텔룽", ko: "주문해 주셔서 감사합니다." },
+  ]},
+  { cat: '제품·기술', title: '자동화 제품 기본', sub: "Automatisierung", items: [
     { en: "die Automatisierung", py: "디 아우토마티지룽", ko: "자동화", ex: ["Die Automatisierung spart Zeit.", "디 아우토마티지룽 슈파르트 차이트.", "자동화는 시간을 절약해 줍니다."] },
     { en: "die Steuerung", py: "디 슈토이어룽", ko: "제어기, 컨트롤러", note: "PLC = SPS (speicherprogrammierbare Steuerung)", ex: ["Die Steuerung ist klein, aber sehr stark.", "디 슈토이어룽 이스트 클라인, 아버 제어 슈타르크.", "이 컨트롤러는 작지만 매우 강력합니다."] },
     { en: "der Switch", py: "데어 스위치", ko: "스위치 (네트워크)", note: "Industrial Ethernet Switch 그대로 써요", ex: ["Der Switch hat acht Ports.", "데어 스위치 하트 아흐트 포르츠.", "이 스위치는 포트가 8개입니다."] },
@@ -406,16 +491,7 @@ const VOCAB_BASE = [
     { en: "der Sensor", py: "데어 젠조어", ko: "센서", ex: ["Der Sensor misst die Temperatur.", "데어 젠조어 미스트 디 템페라투어.", "센서가 온도를 측정합니다."] },
     { en: "der Schaltschrank", py: "데어 샬트슈랑크", ko: "제어반", ex: ["Alles passt in den Schaltschrank.", "알레스 파스트 인 덴 샬트슈랑크.", "모든 것이 제어반 안에 들어갑니다."] },
   ]},
-  { title: '장점 말하기', sub: 'Vorteile', items: [
-    { en: "zuverlässig", py: "추페어레시히", ko: "믿을 수 있는, 신뢰성 있는", note: "Unsere Produkte sind sehr zuverlässig.", ex: ["Unsere Produkte sind sehr zuverlässig.", "운저레 프로둑테 진트 제어 추페어레시히.", "저희 제품은 매우 신뢰할 수 있습니다."] },
-    { en: "sicher", py: "지혀", ko: "안전한", ex: ["Das System ist sicher und stabil.", "다스 쥐스템 이스트 지혀 운트 슈타빌.", "이 시스템은 안전하고 안정적입니다."] },
-    { en: "einfach", py: "아인파흐", ko: "간단한", note: "Die Installation ist einfach.", ex: ["Die Installation ist ganz einfach.", "디 인스탈라치온 이스트 간츠 아인파흐.", "설치가 아주 간단합니다."] },
-    { en: "platzsparend", py: "플라츠슈파렌트", ko: "공간 절약형", ex: ["Das Design ist sehr platzsparend.", "다스 디자인 이스트 제어 플라츠슈파렌트.", "디자인이 공간을 많이 절약합니다."] },
-    { en: "die Effizienz steigern", py: "디 에피치엔츠 슈타이게른", ko: "효율을 높이다", ex: ["So können Sie die Effizienz steigern.", "조 쾨넨 지 디 에피치엔츠 슈타이게른.", "이렇게 효율을 높일 수 있습니다."] },
-    { en: "Kosten senken", py: "코스텐 젱켄", ko: "비용을 줄이다", ex: ["Wir helfen Ihnen, Kosten zu senken.", "비어 헬펜 이넨, 코스텐 추 젱켄.", "비용 절감을 도와드립니다."] },
-    { en: "die Smart Factory", py: "디 스마트 팩토리", ko: "스마트 팩토리", ex: ["Viele Kunden bauen eine Smart Factory.", "필레 쿤덴 바우엔 아이네 스마트 팩토리.", "많은 고객이 스마트 팩토리를 구축하고 있습니다."] },
-  ]},
-  { title: "PLC·제어 더 알기", sub: "Steuerungstechnik", items: [
+  { cat: '제품·기술', title: 'PLC·제어', sub: "Steuerungstechnik", items: [
     { en: "die CPU", py: "디 체페우", ko: "CPU, 중앙처리장치", ex: ["Die neue CPU ist doppelt so schnell.", "디 노이에 체페우 이스트 도펠트 조 슈넬.", "새 CPU는 두 배 빠릅니다."] },
     { en: "die Firmware", py: "디 펌웨어", ko: "펌웨어", ex: ["Bitte aktualisieren Sie zuerst die Firmware.", "비테 악투알리지렌 지 추에어스트 디 펌웨어.", "먼저 펌웨어를 업데이트해 주세요."] },
     { en: "die Softwarelizenz", py: "디 소프트웨어리첸츠", ko: "소프트웨어 라이선스", ex: ["Für diese Funktion brauchen Sie eine Softwarelizenz.", "퓌어 디제 풍치온 브라우헨 지 아이네 소프트웨어리첸츠.", "이 기능에는 소프트웨어 라이선스가 필요합니다."] },
@@ -442,7 +518,7 @@ const VOCAB_BASE = [
     { en: "die Datenaufzeichnung", py: "디 다텐아우프차이히눙", ko: "데이터 기록", ex: ["Die Datenaufzeichnung speichert alle Alarme.", "디 다텐아우프차이히눙 슈파이혀트 알레 알라르메.", "데이터 기록 기능이 모든 알람을 저장합니다."] },
     { en: "die Prozessdaten", py: "디 프로체스다텐", ko: "공정 데이터", ex: ["Die Prozessdaten werden jede Millisekunde aktualisiert.", "디 프로체스다텐 베어덴 예데 밀리제쿤데 악투알리지어트.", "공정 데이터는 1밀리초마다 갱신됩니다."] },
   ]},
-  { title: "통신 프로토콜", sub: "Protokolle", items: [
+  { cat: '제품·기술', title: '통신 프로토콜', sub: "Protokolle", items: [
     { en: "PROFINET", py: "프로피넷", ko: "프로피넷", ex: ["Der Switch unterstützt PROFINET.", "데어 스위치 운터슈튀츠트 프로피넷.", "이 스위치는 프로피넷을 지원합니다."] },
     { en: "EtherNet/IP", py: "이더넷 이피", ko: "이더넷/IP", ex: ["In den USA nutzen viele Kunden EtherNet/IP.", "인 덴 우에스아 누첸 필레 쿤덴 이더넷 이피.", "미국에서는 많은 고객이 이더넷/IP를 씁니다."] },
     { en: "Modbus TCP / RTU", py: "모드부스 테체페 / 에르테우", ko: "모드버스 TCP / RTU", ex: ["Ältere Geräte nutzen oft Modbus.", "엘테레 게레테 누첸 오프트 모드부스.", "오래된 장비는 모드버스를 자주 씁니다."] },
@@ -459,7 +535,7 @@ const VOCAB_BASE = [
     { en: "der IO-Controller / das IO-Device", py: "데어 이오 컨트롤러 / 다스 이오 디바이스", ko: "IO 컨트롤러 / IO 디바이스", ex: ["Die SPS ist der IO-Controller.", "디 에스페에스 이스트 데어 이오 컨트롤러.", "PLC가 IO 컨트롤러입니다."] },
     { en: "deterministisch", py: "데터미니스티시", ko: "결정론적인, 지연이 예측 가능한", ex: ["Das Netzwerk muss deterministisch sein.", "다스 네츠베어크 무스 데터미니스티시 자인.", "네트워크는 지연이 예측 가능해야 합니다."] },
   ]},
-  { title: "네트워크·스위치 더 알기", sub: "Netzwerk und Switches", items: [
+  { cat: '제품·기술', title: '네트워크·스위치', sub: "Netzwerk und Switches", items: [
     { en: "die IP-Adresse", py: "디 이페 아드레세", ko: "IP 주소", ex: ["Bitte prüfen Sie die IP-Adresse.", "비테 프뤼펜 지 디 이페 아드레세.", "IP 주소를 확인해 주세요."] },
     { en: "das Subnetz", py: "다스 줍네츠", ko: "서브넷", ex: ["Die Geräte sind nicht im gleichen Subnetz.", "디 게레테 진트 니히트 임 글라이혠 줍네츠.", "장비들이 같은 서브넷에 있지 않습니다."] },
     { en: "das VLAN", py: "다스 파우란", ko: "VLAN, 가상 LAN", ex: ["Mit VLANs trennen wir das Netzwerk.", "밋 파우란스 트레넨 비어 다스 네츠베어크.", "VLAN으로 네트워크를 나눕니다."] },
@@ -481,7 +557,7 @@ const VOCAB_BASE = [
     { en: "5G", py: "퓐프 게", ko: "5G", ex: ["5G bringt neue Chancen für Fabriken.", "퓐프 게 브링트 노이에 샹센 퓌어 파브리켄.", "5G는 공장에 새로운 기회를 가져옵니다."] },
     { en: "der Medienkonverter", py: "데어 메디엔콘베르터", ko: "미디어 컨버터", ex: ["Der Medienkonverter wandelt Kupfer in Glasfaser um.", "데어 메디엔콘베르터 반델트 쿠퍼 인 글라스파저 움.", "미디어 컨버터가 구리 회선을 광으로 바꿉니다."] },
   ]},
-  { title: "보안·원격 접속 더 알기", sub: "Security und Fernzugriff", items: [
+  { cat: '제품·기술', title: '보안·원격 접속 (mGuard 등)', sub: "Security und Fernzugriff", items: [
     { en: "der Cyberangriff", py: "데어 사이버안그리프", ko: "사이버 공격", ex: ["Ein Cyberangriff kann die ganze Produktion stoppen.", "아인 사이버안그리프 칸 디 간체 프로둑치온 슈토펜.", "사이버 공격 하나로 생산 전체가 멈출 수 있습니다."] },
     { en: "die Schadsoftware / die Ransomware", py: "디 샤트소프트웨어 / 디 랜섬웨어", ko: "악성코드 / 랜섬웨어", ex: ["Ransomware ist eine große Gefahr.", "랜섬웨어 이스트 아이네 그로세 게파어.", "랜섬웨어는 큰 위험입니다."] },
     { en: "der Security-Router", py: "데어 시큐리티 루터", ko: "보안 라우터", ex: ["Der Security-Router schützt das Maschinennetz.", "데어 시큐리티 루터 쉬츠트 다스 마시넨네츠.", "보안 라우터가 기계 네트워크를 보호합니다."] },
@@ -501,7 +577,7 @@ const VOCAB_BASE = [
     { en: "NIS2 / der Cyber Resilience Act", py: "니스츠바이 / 데어 사이버 레질리언스 액트", ko: "NIS2 / 사이버 복원력법(CRA)", ex: ["Der Cyber Resilience Act bringt neue Pflichten.", "데어 사이버 레질리언스 액트 브링트 노이에 플리히텐.", "사이버 복원력법은 새로운 의무를 가져옵니다."] },
     { en: "der cloudbasierte Fernservice", py: "데어 클라우드바지어테 페른서비스", ko: "클라우드 기반 원격 서비스", ex: ["Für den cloudbasierten Fernservice brauchen Sie keinen eigenen Server.", "퓌어 덴 클라우드바지어텐 페른서비스 브라우헨 지 카이넨 아이게넨 서버.", "클라우드 기반 원격 서비스는 자체 서버가 필요 없습니다."] },
   ]},
-  { title: "전원 공급장치", sub: "Stromversorgungen", items: [
+  { cat: '제품·기술', title: '전원 공급장치', sub: "Stromversorgungen", items: [
     { en: "die Stromversorgung / das Netzteil", py: "디 슈트롬페어조르궁 / 다스 네츠타일", ko: "전원 공급장치, 파워 서플라이", ex: ["Das Netzteil ist sehr stabil.", "다스 네츠타일 이스트 제어 슈타빌.", "이 전원 장치는 매우 안정적입니다."] },
     { en: "24 Volt Gleichstrom", py: "피어운트츠반치히 볼트 글라이히슈트롬", ko: "24V 직류", ex: ["Die Steuerung braucht 24 Volt Gleichstrom.", "디 슈토이어룽 브라우흐트 피어운트츠반치히 볼트 글라이히슈트롬.", "컨트롤러에는 24V 직류가 필요합니다."] },
     { en: "der Wechselstrom / der Gleichstrom", py: "데어 벡셀슈트롬 / 데어 글라이히슈트롬", ko: "교류 / 직류", ex: ["Das Netzteil wandelt Wechselstrom in Gleichstrom um.", "다스 네츠타일 반델트 벡셀슈트롬 인 글라이히슈트롬 움.", "전원 장치가 교류를 직류로 바꿉니다."] },
@@ -518,7 +594,7 @@ const VOCAB_BASE = [
     { en: "die Leistungsreserve", py: "디 라이스퉁스레저베", ko: "파워 리저브 / 부스트", ex: ["Mit der Leistungsreserve starten auch große Lasten.", "밋 데어 라이스퉁스레저베 슈타르텐 아우흐 그로세 라스텐.", "파워 리저브로 큰 부하도 기동됩니다."] },
     { en: "einphasig / dreiphasig", py: "아인파지히 / 드라이파지히", ko: "단상 / 3상", ex: ["Dieses Modell ist dreiphasig.", "디제스 모델 이스트 드라이파지히.", "이 모델은 3상입니다."] },
   ]},
-  { title: "단자대·배선", sub: "Reihenklemmen und Verdrahtung", items: [
+  { cat: '제품·기술', title: '단자대·배선', sub: "Reihenklemmen und Verdrahtung", items: [
     { en: "die Reihenklemme", py: "디 라이엔클레메", ko: "단자대", ex: ["Unsere Reihenklemmen sind schnell und sicher.", "운저레 라이엔클레멘 진트 슈넬 운트 지혀.", "저희 단자대는 빠르고 안전합니다."] },
     { en: "die Push-in-Anschlusstechnik", py: "디 푸시인 안슐루스테히닉", ko: "푸시인 결선", ex: ["Mit Push-in brauchen Sie kein Werkzeug.", "밋 푸시인 브라우헨 지 카인 베르크초이크.", "푸시인 방식은 공구가 필요 없습니다."] },
     { en: "der Schraubanschluss", py: "데어 슈라우프안슐루스", ko: "나사식 결선", ex: ["Der Schraubanschluss ist die klassische Technik.", "데어 슈라우프안슐루스 이스트 디 클라시셰 테히닉.", "나사식 결선은 전통적인 방식입니다."] },
@@ -537,7 +613,7 @@ const VOCAB_BASE = [
     { en: "das Werkzeug / die Crimpzange", py: "다스 베르크초이크 / 디 크림프창에", ko: "공구 / 압착 공구", ex: ["Mit dieser Crimpzange geht es ganz leicht.", "밋 디저 크림프창에 게트 에스 간츠 라이히트.", "이 압착 공구로 아주 쉽게 됩니다."] },
     { en: "das digitale Engineering", py: "다스 디기탈레 엔지니어링", ko: "디지털 엔지니어링 (제어반 설계)", ex: ["Digitales Engineering spart Zeit bei der Planung.", "디기탈레스 엔지니어링 슈파르트 차이트 바이 데어 플라눙.", "디지털 엔지니어링으로 설계 시간을 줄입니다."] },
   ]},
-  { title: "릴레이·신호 더 알기", sub: "Relais und Signale", items: [
+  { cat: '제품·기술', title: '릴레이·신호변환', sub: "Relais und Signale", items: [
     { en: "die Spule", py: "디 슈풀레", ko: "코일", ex: ["Die Spulenspannung ist 24 Volt.", "디 슈풀렌슈파눙 이스트 피어운트츠반치히 볼트.", "코일 전압은 24V입니다."] },
     { en: "der Schließer / der Öffner", py: "데어 슐리서 / 데어 외프너", ko: "상시열림(a접점) / 상시닫힘(b접점)", ex: ["Das Relais hat einen Schließer.", "다스 렐레 하트 아이넨 슐리서.", "이 릴레이에는 a접점이 하나 있습니다."] },
     { en: "der Relaissockel", py: "데어 렐레조켈", ko: "릴레이 소켓", ex: ["Das Relais steckt im Relaissockel.", "다스 렐레 슈테크트 임 렐레조켈.", "릴레이는 소켓에 꽂혀 있습니다."] },
@@ -556,27 +632,28 @@ const VOCAB_BASE = [
     { en: "die EMV (elektromagnetische Verträglichkeit)", py: "디 에엠파우", ko: "전자기 적합성", ex: ["Das Produkt hat den EMV-Test bestanden.", "다스 프로둑트 하트 덴 에엠파우 테스트 베슈탄덴.", "이 제품은 EMC 시험을 통과했습니다."] },
     { en: "der Explosionsschutz", py: "데어 엑스플로지온스슈츠", ko: "방폭", ex: ["Das Modell ist für den Explosionsschutz zugelassen.", "다스 모델 이스트 퓌어 덴 엑스플로지온스슈츠 추게라센.", "이 모델은 방폭 인증을 받았습니다."] },
   ]},
-  { title: "설치·시운전·서비스", sub: "Installation und Service", items: [
-    { en: "installieren / die Installation", py: "인스탈리렌 / 디 인스탈라치온", ko: "설치하다 / 설치", ex: ["Die Installation dauert nur ein paar Minuten.", "디 인스탈라치온 다우어트 누어 아인 파어 미누텐.", "설치는 몇 분이면 됩니다."] },
-    { en: "montieren / die Montage", py: "몬티렌 / 디 몬타주", ko: "장착하다 / 장착", ex: ["Montieren Sie das Modul auf die Hutschiene.", "몬티렌 지 다스 모둘 아우프 디 후트시네.", "모듈을 DIN 레일에 장착하세요."] },
-    { en: "anschließen / trennen", py: "안슐리센 / 트레넨", ko: "연결하다 / 분리하다", ex: ["Bitte trennen Sie zuerst die Stromversorgung.", "비테 트레넨 지 추에어스트 디 슈트롬페어조르궁.", "먼저 전원을 분리해 주세요."] },
-    { en: "einrichten", py: "아인리히텐", ko: "셋업하다, 설정하다", ex: ["Wir richten das Gerät zusammen ein.", "비어 리히텐 다스 게레트 추잠멘 아인.", "장비를 같이 설정해 봅시다."] },
-    { en: "einschalten", py: "아인샬텐", ko: "기동 / 전원 켜기", ex: ["Nach dem Einschalten leuchtet die LED.", "나흐 뎀 아인샬텐 로이히테트 디 엘이데.", "전원을 켜면 LED가 켜집니다."] },
-    { en: "testen / der Test", py: "테스텐 / 데어 테스트", ko: "시험하다 / 테스트", ex: ["Wir testen das zuerst.", "비어 테스텐 다스 추에어스트.", "먼저 테스트해 보겠습니다."] },
-    { en: "die Fehlersuche", py: "디 펠러주헤", ko: "문제 해결, 고장 진단", ex: ["Die Fehlersuche steht im Handbuch.", "디 펠러주헤 슈테트 임 한트부흐.", "문제 해결 방법은 매뉴얼에 있습니다."] },
-    { en: "die Störung / der Fehler", py: "디 슈퇴룽 / 데어 펠러", ko: "고장 / 오류", ex: ["Auf dem Display steht ein Fehler.", "아우프 뎀 디스플레이 슈테트 아인 펠러.", "화면에 오류가 떠 있습니다."] },
-    { en: "austauschen / der Austausch", py: "아우스타우셴 / 데어 아우스타우시", ko: "교체하다 / 교체", ex: ["Das Modul muss ausgetauscht werden.", "다스 모둘 무스 아우스게타우시트 베어덴.", "이 모듈은 교체해야 합니다."] },
-    { en: "der Hot-Swap", py: "데어 핫스왑", ko: "핫스왑 (운전 중 교체)", ex: ["Das Modul unterstützt Hot-Swap.", "다스 모둘 운터슈튀츠트 핫스왑.", "이 모듈은 운전 중 교체가 가능합니다."] },
-    { en: "die Wartung", py: "디 바르퉁", ko: "유지보수", ex: ["Regelmäßige Wartung verhindert Ausfälle.", "레겔메시게 바르퉁 페어힌데르트 아우스펠레.", "정기 유지보수로 고장을 막습니다."] },
-    { en: "das Ersatzteil", py: "다스 에어자츠타일", ko: "예비 부품", ex: ["Wir haben genug Ersatzteile auf Lager.", "비어 하벤 게누크 에어자츠타일레 아우프 라거.", "예비 부품 재고가 충분합니다."] },
-    { en: "der Vor-Ort-Besuch", py: "데어 포어오르트 베주흐", ko: "현장 방문", ex: ["Nächste Woche machen wir einen Vor-Ort-Besuch.", "넥스테 보헤 마헨 비어 아이넨 포어오르트 베주흐.", "다음 주에 현장 방문을 합니다."] },
-    { en: "die Schulung", py: "디 슐룽", ko: "교육", ex: ["Wir bieten Schulungen für Kunden an.", "비어 비텐 슐룽엔 퓌어 쿤덴 안.", "고객 교육을 제공합니다."] },
-    { en: "das Handbuch / das Datenblatt", py: "다스 한트부흐 / 다스 다텐블라트", ko: "매뉴얼 / 데이터시트", ex: ["Das Datenblatt finden Sie online.", "다스 다텐블라트 핀덴 지 온라인.", "데이터시트는 온라인에 있습니다."] },
-    { en: "die Garantie", py: "디 가란티", ko: "보증", ex: ["Die Garantie beträgt fünf Jahre.", "디 가란티 베트레크트 퓐프 야레.", "보증 기간은 5년입니다."] },
-    { en: "die Nachrüstung / das Upgrade", py: "디 나흐뤼스퉁 / 다스 업그레이드", ko: "개조 / 업그레이드", ex: ["Alte Anlagen kann man Schritt für Schritt nachrüsten.", "알테 안라겐 칸 만 슈리트 퓌어 슈리트 나흐뤼스텐.", "오래된 설비도 단계적으로 개조할 수 있습니다."] },
-    { en: "die Migration", py: "디 미그라치온", ko: "마이그레이션, 전환", ex: ["Wir helfen bei der Migration auf das neue System.", "비어 헬펜 바이 데어 미그라치온 아우프 다스 노이에 쥐스템.", "새 시스템으로의 전환을 도와드립니다."] },
+  { cat: '고객·시장', title: '회사·업무 기본', sub: "Arbeit", items: [
+    { en: "die Firma", py: "디 피르마", ko: "회사", note: "die = 여성 명사. Unsere Firma …", ex: ["Unsere Firma ist in Deutschland.", "운저레 피르마 이스트 인 도이칠란트.", "저희 회사는 독일에 있습니다."] },
+    { en: "das Produkt", py: "다스 프로둑트", ko: "제품", note: "das = 중성. Das ist unser neues Produkt.", ex: ["Das ist unser neues Produkt.", "다스 이스트 운저 노이에스 프로둑트.", "이것이 저희 신제품입니다."] },
+    { en: "der Kunde", py: "데어 쿤데", ko: "고객", note: "der = 남성. Der Kunde ist zufrieden.", ex: ["Der Kunde ist sehr zufrieden.", "데어 쿤데 이스트 제어 추프리덴.", "고객이 매우 만족합니다."] },
+    { en: "die Besprechung", py: "디 베슈프레휭", ko: "회의", ex: ["Die Besprechung beginnt um zwei Uhr.", "디 베슈프레휭 베긴트 움 츠바이 우어.", "회의는 2시에 시작합니다."] },
+    { en: "die Präsentation", py: "디 프레젠타치온", ko: "발표", ex: ["Die Präsentation dauert zwanzig Minuten.", "디 프레젠타치온 다우어트 츠반치히 미누텐.", "발표는 20분 걸립니다."] },
+    { en: "der Preis", py: "데어 프라이스", ko: "가격", ex: ["Der Preis ist sehr gut.", "데어 프라이스 이스트 제어 구트.", "가격이 아주 좋습니다."] },
+    { en: "die Qualität", py: "디 크발리테트", ko: "품질", ex: ["Die Qualität ist sehr hoch.", "디 크발리테트 이스트 제어 호흐.", "품질이 매우 높습니다."] },
+    { en: "die Lieferzeit", py: "디 리퍼차이트", ko: "납기", ex: ["Die Lieferzeit beträgt vier Wochen.", "디 리퍼차이트 베트레크트 피어 보헨.", "납기는 4주입니다."] },
+    { en: "die Lösung", py: "디 뢰중", ko: "솔루션, 해결책", ex: ["Wir haben die passende Lösung für Sie.", "비어 하벤 디 파센데 뢰중 퓌어 지.", "고객님께 맞는 솔루션이 있습니다."] },
+    { en: "der Support", py: "데어 서포트", ko: "기술 지원", ex: ["Unser Support hilft Ihnen gern.", "운저 서포트 힐프트 이넨 게른.", "저희 지원팀이 기꺼이 도와드립니다."] },
   ]},
-  { title: "영업·고객 대화", sub: "Vertrieb und Kunden", items: [
+  { cat: '고객·시장', title: '장점 말하기', sub: "Vorteile", items: [
+    { en: "zuverlässig", py: "추페어레시히", ko: "믿을 수 있는, 신뢰성 있는", note: "Unsere Produkte sind sehr zuverlässig.", ex: ["Unsere Produkte sind sehr zuverlässig.", "운저레 프로둑테 진트 제어 추페어레시히.", "저희 제품은 매우 신뢰할 수 있습니다."] },
+    { en: "sicher", py: "지혀", ko: "안전한", ex: ["Das System ist sicher und stabil.", "다스 쥐스템 이스트 지혀 운트 슈타빌.", "이 시스템은 안전하고 안정적입니다."] },
+    { en: "einfach", py: "아인파흐", ko: "간단한", note: "Die Installation ist einfach.", ex: ["Die Installation ist ganz einfach.", "디 인스탈라치온 이스트 간츠 아인파흐.", "설치가 아주 간단합니다."] },
+    { en: "platzsparend", py: "플라츠슈파렌트", ko: "공간 절약형", ex: ["Das Design ist sehr platzsparend.", "다스 디자인 이스트 제어 플라츠슈파렌트.", "디자인이 공간을 많이 절약합니다."] },
+    { en: "die Effizienz steigern", py: "디 에피치엔츠 슈타이게른", ko: "효율을 높이다", ex: ["So können Sie die Effizienz steigern.", "조 쾨넨 지 디 에피치엔츠 슈타이게른.", "이렇게 효율을 높일 수 있습니다."] },
+    { en: "Kosten senken", py: "코스텐 젱켄", ko: "비용을 줄이다", ex: ["Wir helfen Ihnen, Kosten zu senken.", "비어 헬펜 이넨, 코스텐 추 젱켄.", "비용 절감을 도와드립니다."] },
+    { en: "die Smart Factory", py: "디 스마트 팩토리", ko: "스마트 팩토리", ex: ["Viele Kunden bauen eine Smart Factory.", "필레 쿤덴 바우엔 아이네 스마트 팩토리.", "많은 고객이 스마트 팩토리를 구축하고 있습니다."] },
+  ]},
+  { cat: '고객·시장', title: '영업·고객 대화', sub: "Vertrieb und Kunden", items: [
     { en: "das Angebot", py: "다스 안게보트", ko: "견적(서)", ex: ["Ich schicke Ihnen morgen das Angebot.", "이히 시케 이넨 모르겐 다스 안게보트.", "내일 견적서를 보내드리겠습니다."] },
     { en: "die Bestellung / der Auftrag", py: "디 베슈텔룽 / 데어 아우프트라크", ko: "주문 / 발주서", ex: ["Wir haben Ihre Bestellung erhalten.", "비어 하벤 이레 베슈텔룽 에어할텐.", "주문 잘 받았습니다."] },
     { en: "auf Lager / nicht auf Lager", py: "아우프 라거 / 니히트 아우프 라거", ko: "재고 있음 / 재고 없음", ex: ["Dieses Modell ist auf Lager.", "디제스 모델 이스트 아우프 라거.", "이 모델은 재고가 있습니다."] },
@@ -599,7 +676,27 @@ const VOCAB_BASE = [
     { en: "das Portfolio", py: "다스 포르트폴리오", ko: "제품 포트폴리오", ex: ["Unser Portfolio ist sehr breit.", "운저 포르트폴리오 이스트 제어 브라이트.", "저희 포트폴리오는 매우 폭넓습니다."] },
     { en: "die kundenspezifische Lösung", py: "디 쿤덴슈페치피셰 뢰중", ko: "맞춤형 솔루션", ex: ["Wir bieten auch kundenspezifische Lösungen an.", "비어 비텐 아우흐 쿤덴슈페치피셰 뢰중엔 안.", "맞춤형 솔루션도 제공합니다."] },
   ]},
-  { title: "산업·고객 분야", sub: "Branchen", items: [
+  { cat: '고객·시장', title: '설치·시운전·서비스', sub: "Installation und Service", items: [
+    { en: "installieren / die Installation", py: "인스탈리렌 / 디 인스탈라치온", ko: "설치하다 / 설치", ex: ["Die Installation dauert nur ein paar Minuten.", "디 인스탈라치온 다우어트 누어 아인 파어 미누텐.", "설치는 몇 분이면 됩니다."] },
+    { en: "montieren / die Montage", py: "몬티렌 / 디 몬타주", ko: "장착하다 / 장착", ex: ["Montieren Sie das Modul auf die Hutschiene.", "몬티렌 지 다스 모둘 아우프 디 후트시네.", "모듈을 DIN 레일에 장착하세요."] },
+    { en: "anschließen / trennen", py: "안슐리센 / 트레넨", ko: "연결하다 / 분리하다", ex: ["Bitte trennen Sie zuerst die Stromversorgung.", "비테 트레넨 지 추에어스트 디 슈트롬페어조르궁.", "먼저 전원을 분리해 주세요."] },
+    { en: "einrichten", py: "아인리히텐", ko: "셋업하다, 설정하다", ex: ["Wir richten das Gerät zusammen ein.", "비어 리히텐 다스 게레트 추잠멘 아인.", "장비를 같이 설정해 봅시다."] },
+    { en: "einschalten", py: "아인샬텐", ko: "기동 / 전원 켜기", ex: ["Nach dem Einschalten leuchtet die LED.", "나흐 뎀 아인샬텐 로이히테트 디 엘이데.", "전원을 켜면 LED가 켜집니다."] },
+    { en: "testen / der Test", py: "테스텐 / 데어 테스트", ko: "시험하다 / 테스트", ex: ["Wir testen das zuerst.", "비어 테스텐 다스 추에어스트.", "먼저 테스트해 보겠습니다."] },
+    { en: "die Fehlersuche", py: "디 펠러주헤", ko: "문제 해결, 고장 진단", ex: ["Die Fehlersuche steht im Handbuch.", "디 펠러주헤 슈테트 임 한트부흐.", "문제 해결 방법은 매뉴얼에 있습니다."] },
+    { en: "die Störung / der Fehler", py: "디 슈퇴룽 / 데어 펠러", ko: "고장 / 오류", ex: ["Auf dem Display steht ein Fehler.", "아우프 뎀 디스플레이 슈테트 아인 펠러.", "화면에 오류가 떠 있습니다."] },
+    { en: "austauschen / der Austausch", py: "아우스타우셴 / 데어 아우스타우시", ko: "교체하다 / 교체", ex: ["Das Modul muss ausgetauscht werden.", "다스 모둘 무스 아우스게타우시트 베어덴.", "이 모듈은 교체해야 합니다."] },
+    { en: "der Hot-Swap", py: "데어 핫스왑", ko: "핫스왑 (운전 중 교체)", ex: ["Das Modul unterstützt Hot-Swap.", "다스 모둘 운터슈튀츠트 핫스왑.", "이 모듈은 운전 중 교체가 가능합니다."] },
+    { en: "die Wartung", py: "디 바르퉁", ko: "유지보수", ex: ["Regelmäßige Wartung verhindert Ausfälle.", "레겔메시게 바르퉁 페어힌데르트 아우스펠레.", "정기 유지보수로 고장을 막습니다."] },
+    { en: "das Ersatzteil", py: "다스 에어자츠타일", ko: "예비 부품", ex: ["Wir haben genug Ersatzteile auf Lager.", "비어 하벤 게누크 에어자츠타일레 아우프 라거.", "예비 부품 재고가 충분합니다."] },
+    { en: "der Vor-Ort-Besuch", py: "데어 포어오르트 베주흐", ko: "현장 방문", ex: ["Nächste Woche machen wir einen Vor-Ort-Besuch.", "넥스테 보헤 마헨 비어 아이넨 포어오르트 베주흐.", "다음 주에 현장 방문을 합니다."] },
+    { en: "die Schulung", py: "디 슐룽", ko: "교육", ex: ["Wir bieten Schulungen für Kunden an.", "비어 비텐 슐룽엔 퓌어 쿤덴 안.", "고객 교육을 제공합니다."] },
+    { en: "das Handbuch / das Datenblatt", py: "다스 한트부흐 / 다스 다텐블라트", ko: "매뉴얼 / 데이터시트", ex: ["Das Datenblatt finden Sie online.", "다스 다텐블라트 핀덴 지 온라인.", "데이터시트는 온라인에 있습니다."] },
+    { en: "die Garantie", py: "디 가란티", ko: "보증", ex: ["Die Garantie beträgt fünf Jahre.", "디 가란티 베트레크트 퓐프 야레.", "보증 기간은 5년입니다."] },
+    { en: "die Nachrüstung / das Upgrade", py: "디 나흐뤼스퉁 / 다스 업그레이드", ko: "개조 / 업그레이드", ex: ["Alte Anlagen kann man Schritt für Schritt nachrüsten.", "알테 안라겐 칸 만 슈리트 퓌어 슈리트 나흐뤼스텐.", "오래된 설비도 단계적으로 개조할 수 있습니다."] },
+    { en: "die Migration", py: "디 미그라치온", ko: "마이그레이션, 전환", ex: ["Wir helfen bei der Migration auf das neue System.", "비어 헬펜 바이 데어 미그라치온 아우프 다스 노이에 쥐스템.", "새 시스템으로의 전환을 도와드립니다."] },
+  ]},
+  { cat: '고객·시장', title: '산업·고객 분야', sub: "Branchen", items: [
     { en: "die Branche", py: "디 브랑셰", ko: "산업 / 분야", ex: ["Wir arbeiten in vielen Branchen.", "비어 아르바이텐 인 필렌 브랑셴.", "저희는 많은 산업 분야에서 일합니다."] },
     { en: "die Automobilindustrie", py: "디 아우토모빌인두스트리", ko: "자동차 산업", ex: ["Die Automobilindustrie braucht hohe Qualität.", "디 아우토모빌인두스트리 브라우흐트 호에 크발리테트.", "자동차 산업은 높은 품질을 요구합니다."] },
     { en: "die Halbleiterindustrie", py: "디 할프라이터인두스트리", ko: "반도체", ex: ["Die Halbleiterindustrie in Korea ist sehr stark.", "디 할프라이터인두스트리 인 코레아 이스트 제어 슈타르크.", "한국의 반도체 산업은 매우 강합니다."] },
@@ -615,23 +712,7 @@ const VOCAB_BASE = [
     { en: "die Logistik", py: "디 로기스틱", ko: "물류", ex: ["Die Logistik wird immer automatisierter.", "디 로기스틱 비어트 임머 아우토마티지어터.", "물류는 점점 더 자동화되고 있습니다."] },
     { en: "der Schiffbau", py: "데어 시프바우", ko: "조선", ex: ["Der Schiffbau ist in Korea sehr wichtig.", "데어 시프바우 이스트 인 코레아 제어 비히티히.", "한국에서 조선업은 매우 중요합니다."] },
   ]},
-  { title: "숫자·사양 말하기", sub: "Technische Daten", items: [
-    { en: "die technischen Daten", py: "디 테히니셴 다텐", ko: "사양", ex: ["Die technischen Daten finden Sie im Datenblatt.", "디 테히니셴 다텐 핀덴 지 임 다텐블라트.", "사양은 데이터시트에 있습니다."] },
-    { en: "die Abmessungen / die Breite", py: "디 압메숭엔 / 디 브라이테", ko: "치수 / 폭", ex: ["Das Modul ist nur sechs Millimeter breit.", "다스 모둘 이스트 누어 젝스 밀리메터 브라이트.", "이 모듈은 폭이 6mm밖에 안 됩니다."] },
-    { en: "das Gewicht", py: "다스 게비히트", ko: "무게", ex: ["Das Gewicht ist unter einem Kilo.", "다스 게비히트 이스트 운터 아이넴 킬로.", "무게는 1kg 미만입니다."] },
-    { en: "die Schutzart", py: "디 슈츠아르트", ko: "보호 등급 (IP20 / IP67)", ex: ["Die Schutzart ist IP67.", "디 슈츠아르트 이스트 이페 지벤운트제히치히.", "보호 등급은 IP67입니다."] },
-    { en: "der Temperaturbereich", py: "데어 템페라투어베라이히", ko: "온도 범위", ex: ["Der Temperaturbereich geht von minus vierzig bis siebzig Grad.", "데어 템페라투어베라이히 게트 폰 미누스 피어치히 비스 지프치히 그라트.", "온도 범위는 영하 40도에서 70도입니다."] },
-    { en: "die Vibration / der Schock", py: "디 비브라치온 / 데어 쇽", ko: "진동 / 충격", ex: ["Das Gerät ist robust gegen Vibration.", "다스 게레트 이스트 로부스트 게겐 비브라치온.", "이 장비는 진동에 강합니다."] },
-    { en: "die Leistungsaufnahme", py: "디 라이스퉁스아우프나메", ko: "소비 전력", ex: ["Das neue Modell hat eine geringere Leistungsaufnahme.", "다스 노이에 모델 하트 아이네 게링어레 라이스퉁스아우프나메.", "새 모델은 소비 전력이 더 낮습니다."] },
-    { en: "die Nennspannung / der Nennstrom", py: "디 넨슈파눙 / 데어 넨슈트롬", ko: "정격 전압 / 정격 전류", ex: ["Der Nennstrom beträgt sechs Ampere.", "데어 넨슈트롬 베트레크트 젝스 암페어.", "정격 전류는 6A입니다."] },
-    { en: "die MTBF", py: "디 엠테베에프", ko: "평균 고장 간격(MTBF)", ex: ["Die MTBF liegt über einer Million Stunden.", "디 엠테베에프 리크트 위버 아이너 밀리온 슈툰덴.", "MTBF가 100만 시간이 넘습니다."] },
-    { en: "die Millisekunde / die Mikrosekunde", py: "디 밀리제쿤데 / 디 미크로제쿤데", ko: "밀리초 / 마이크로초", ex: ["Die Reaktionszeit ist nur eine Millisekunde.", "디 레악치온스차이트 이스트 누어 아이네 밀리제쿤데.", "응답 시간은 1밀리초밖에 안 됩니다."] },
-    { en: "Prozent", py: "프로첸트", ko: "퍼센트", ex: ["Sie sparen dreißig Prozent Zeit.", "지 슈파렌 드라이시히 프로첸트 차이트.", "시간을 30% 절약합니다."] },
-    { en: "die Zulassung", py: "디 출라숭", ko: "인증 (UL, CE, ATEX)", ex: ["Das Produkt hat eine UL-Zulassung.", "다스 프로둑트 하트 아이네 우엘 출라숭.", "이 제품은 UL 인증이 있습니다."] },
-    { en: "die Norm", py: "디 노름", ko: "표준 (IEC, ISO)", ex: ["Unsere Produkte erfüllen internationale Normen.", "운저레 프로둑테 에어퓔렌 인터나치오날레 노르멘.", "저희 제품은 국제 표준을 충족합니다."] },
-    { en: "kompakt / schmal", py: "콤팍트 / 슈말", ko: "소형 / 슬림한", ex: ["Das neue Design ist sehr kompakt.", "다스 노이에 디자인 이스트 제어 콤팍트.", "새 디자인은 매우 소형입니다."] },
-  ]},
-  { title: "지속가능성·트렌드", sub: "Nachhaltigkeit und Trends", items: [
+  { cat: '고객·시장', title: '업계 흐름·트렌드', sub: "Nachhaltigkeit und Trends", items: [
     { en: "die Nachhaltigkeit", py: "디 나흐할티히카이트", ko: "지속가능성", ex: ["Nachhaltigkeit ist uns sehr wichtig.", "나흐할티히카이트 이스트 운스 제어 비히티히.", "지속가능성은 저희에게 매우 중요합니다."] },
     { en: "klimaneutral / die CO2-Emissionen", py: "클리마노이트랄 / 디 체오츠바이 에미시오넨", ko: "탄소중립 / CO2 배출", ex: ["Unser Ziel ist es, klimaneutral zu werden.", "운저 칠 이스트 에스, 클리마노이트랄 추 베어덴.", "저희 목표는 탄소중립이 되는 것입니다."] },
     { en: "die All Electric Society", py: "디 올 일렉트릭 소사이어티", ko: "올 일렉트릭 소사이어티 (피닉스컨택트 비전)", ex: ["Unsere Vision ist die All Electric Society.", "운저레 비지온 이스트 디 올 일렉트릭 소사이어티.", "저희 비전은 올 일렉트릭 소사이어티입니다."] },
@@ -644,75 +725,6 @@ const VOCAB_BASE = [
     { en: "die Lieferkette", py: "디 리퍼케테", ko: "공급망", ex: ["Die Lieferkette ist dieses Jahr besser.", "디 리퍼케테 이스트 디제스 야어 베서.", "올해는 공급망이 더 좋아졌습니다."] },
     { en: "die Lokalisierung", py: "디 로칼리지룽", ko: "현지화", ex: ["Lokale Produktion verkürzt die Lieferzeit.", "로칼레 프로둑치온 페어퀴르츠트 디 리퍼차이트.", "현지 생산으로 납기가 짧아집니다."] },
     { en: "modular / die Modularität", py: "모둘라르 / 디 모둘라리테트", ko: "모듈식 / 모듈성", ex: ["Das modulare Design macht Erweiterungen einfach.", "다스 모둘라레 디자인 마흐트 에어바이테룽엔 아인파흐.", "모듈식 설계로 확장이 쉽습니다."] },
-  ]},
-  { title: "발표·업무 공통 단어", sub: "Allgemein", items: [
-    { en: "die Tagesordnung", py: "디 타게스오르드눙", ko: "안건, 순서", ex: ["Ich zeige Ihnen kurz die Tagesordnung.", "이히 차이게 이넨 쿠르츠 디 타게스오르드눙.", "오늘 순서를 간단히 보여드리겠습니다."] },
-    { en: "der Überblick", py: "데어 위버블릭", ko: "개요", ex: ["Zuerst gebe ich Ihnen einen kurzen Überblick.", "추에어스트 게베 이히 이넨 아이넨 쿠르첸 위버블릭.", "먼저 짧게 개요를 말씀드리겠습니다."] },
-    { en: "das Ziel", py: "다스 칠", ko: "목표", ex: ["Unser Ziel ist weniger Stillstand.", "운저 칠 이스트 베니거 슈틸슈탄트.", "저희 목표는 가동 중단을 줄이는 것입니다."] },
-    { en: "der Meilenstein", py: "데어 마일렌슈타인", ko: "주요 단계", ex: ["Dieses Jahr haben wir einen wichtigen Meilenstein erreicht.", "디제스 야어 하벤 비어 아이넨 비히티겐 마일렌슈타인 에어라이히트.", "올해 중요한 단계에 도달했습니다."] },
-    { en: "das Arbeitsergebnis", py: "다스 아르바이츠에어게프니스", ko: "산출물, 결과물", ex: ["Das wichtigste Arbeitsergebnis ist ein Prototyp.", "다스 비히티히스테 아르바이츠에어게프니스 이스트 아인 프로토튑.", "가장 중요한 산출물은 시제품입니다."] },
-    { en: "der Stakeholder", py: "데어 스테이크홀더", ko: "이해관계자", ex: ["Wir brauchen die Meinung aller Stakeholder.", "비어 브라우헨 디 마이눙 알러 스테이크홀더.", "모든 이해관계자의 의견이 필요합니다."] },
-    { en: "der Zeitplan", py: "데어 차이트플란", ko: "일정", ex: ["Schauen wir uns den Zeitplan an.", "샤우엔 비어 운스 덴 차이트플란 안.", "일정을 한번 봅시다."] },
-    { en: "das Budget", py: "다스 뷔제", ko: "예산", ex: ["Das Projekt liegt im Budget.", "다스 프로옉트 리크트 임 뷔제.", "프로젝트는 예산 안에 있습니다."] },
-    { en: "das Ergebnis", py: "다스 에어게프니스", ko: "결과", ex: ["Das Ergebnis war besser als erwartet.", "다스 에어게프니스 바어 베서 알스 에어바르테트.", "결과가 예상보다 좋았습니다."] },
-    { en: "die Auswirkung", py: "디 아우스비르쿵", ko: "영향, 시사점", ex: ["Welche Auswirkungen hat das für unsere Kunden?", "벨혜 아우스비르쿵엔 하트 다스 퓌어 운저레 쿤덴?", "이것이 고객에게 어떤 영향을 줄까요?"] },
-    { en: "der Trend", py: "데어 트렌트", ko: "추세", ex: ["Dieser Trend geht nächstes Jahr weiter.", "디저 트렌트 게트 넥스테스 야어 바이터.", "이 추세는 내년에도 계속됩니다."] },
-    { en: "der Ansatz", py: "데어 안자츠", ko: "접근 방식", ex: ["Wir empfehlen einen schrittweisen Ansatz.", "비어 엠펠렌 아이넨 슈리트바이젠 안자츠.", "단계별 접근 방식을 추천합니다."] },
-    { en: "der Vorschlag", py: "데어 포어슐라크", ko: "제안", ex: ["Hier ist unser Vorschlag.", "히어 이스트 운저 포어슐라크.", "이것이 저희 제안입니다."] },
-    { en: "die Machbarkeit", py: "디 마흐바카이트", ko: "실현 가능성", ex: ["Wir prüfen noch die Machbarkeit.", "비어 프뤼펜 노흐 디 마흐바카이트.", "아직 실현 가능성을 검토 중입니다."] },
-    { en: "der Engpass", py: "데어 엥파스", ko: "병목, 걸림돌", ex: ["Der größte Engpass ist das alte Netzwerk.", "데어 그뢰스테 엥파스 이스트 다스 알테 네츠베어크.", "가장 큰 걸림돌은 오래된 네트워크입니다."] },
-    { en: "nachfassen", py: "나흐파센", ko: "후속 조치하다", ex: ["Ich fasse nächste Woche nach.", "이히 파세 넥스테 보헤 나흐.", "다음 주에 후속 연락드리겠습니다."] },
-    { en: "im Plan", py: "임 플란", ko: "계획대로", ex: ["Das Projekt ist im Plan.", "다스 프로옉트 이스트 임 플란.", "프로젝트는 계획대로 진행 중입니다."] },
-    { en: "die nächsten Schritte", py: "디 넥스텐 슈리테", ko: "다음 할 일", ex: ["Gehen wir die nächsten Schritte durch.", "게엔 비어 디 넥스텐 슈리테 두르히.", "다음 할 일들을 짚어 봅시다."] },
-  ]},
-  { title: "발표에 자주 쓰는 동사", sub: "Wichtige Verben", items: [
-    { en: "vorstellen", py: "포어슈텔렌", ko: "소개하다", ex: ["Heute stelle ich Ihnen unseren neuen Switch vor.", "호이테 슈텔레 이히 이넨 운저렌 노이엔 스위치 포어.", "오늘 저희 새 스위치를 소개해 드리겠습니다."] },
-    { en: "erklären", py: "에어클레렌", ko: "설명하다", ex: ["Ich erkläre Ihnen die wichtigsten Funktionen.", "이히 에어클레레 이넨 디 비히티히스텐 풍치오넨.", "가장 중요한 기능을 설명드리겠습니다."] },
-    { en: "zeigen", py: "차이겐", ko: "보여주다", ex: ["Diese Folie zeigt den Umsatz nach Region.", "디제 폴리에 차이크트 덴 움자츠 나흐 레기온.", "이 슬라이드는 지역별 매출을 보여줍니다."] },
-    { en: "vergleichen", py: "페어글라이혠", ko: "비교하다", ex: ["Vergleichen wir das alte und das neue Modell.", "페어글라이혠 비어 다스 알테 운트 다스 노이에 모델.", "구형과 신형 모델을 비교해 봅시다."] },
-    { en: "verbessern", py: "페어베선", ko: "개선하다", ex: ["Das Update verbessert die Stabilität des Netzwerks.", "다스 업데이트 페어베서트 디 슈타빌리테트 데스 네츠베르크스.", "이 업데이트는 네트워크 안정성을 개선합니다."] },
-    { en: "reduzieren", py: "레두치렌", ko: "줄이다", ex: ["Es reduziert die Verdrahtungszeit um fünfzig Prozent.", "에스 레두치어트 디 페어드라퉁스차이트 움 퓐프치히 프로첸트.", "배선 시간을 50% 줄여줍니다."] },
-    { en: "bieten", py: "비텐", ko: "제공하다", ex: ["Wir bieten Support direkt in Korea.", "비어 비텐 서포트 디렉트 인 코레아.", "한국 현지에서 지원을 제공합니다."] },
-    { en: "unterstützen", py: "운터슈튀첸", ko: "지원하다", ex: ["Der Switch unterstützt alle wichtigen Protokolle.", "데어 스위치 운터슈튀츠트 알레 비히티겐 프로토콜레.", "이 스위치는 모든 주요 프로토콜을 지원합니다."] },
-    { en: "sicherstellen", py: "지혀슈텔렌", ko: "보장하다", ex: ["Die Redundanz stellt eine hohe Verfügbarkeit sicher.", "디 레둔단츠 슈텔트 아이네 호에 페어퓌크바카이트 지혀.", "이중화가 높은 가용성을 보장합니다."] },
-    { en: "anbieten", py: "안비텐", ko: "제공하다, 제안하다", ex: ["Wir können Ihnen einen kostenlosen Test anbieten.", "비어 쾨넨 이넨 아이넨 코스텐로젠 테스트 안비텐.", "무료 테스트를 제공해 드릴 수 있습니다."] },
-    { en: "erreichen", py: "에어라이혠", ko: "달성하다", ex: ["Zusammen können wir dieses Ziel erreichen.", "추잠멘 쾨넨 비어 디제스 칠 에어라이혠.", "함께라면 이 목표를 달성할 수 있습니다."] },
-    { en: "erfordern", py: "에어포르데른", ko: "필요로 하다", ex: ["Diese Anwendung erfordert kurze Reaktionszeiten.", "디제 안벤둥 에어포르더트 쿠르체 레악치온스차이텐.", "이 용도에는 짧은 응답 시간이 필요합니다."] },
-    { en: "empfehlen", py: "엠펠렌", ko: "추천하다", ex: ["Ich empfehle Ihnen dieses Modell.", "이히 엠펠레 이넨 디제스 모델.", "이 모델을 추천드립니다."] },
-    { en: "sich konzentrieren auf", py: "지히 콘첸트리렌 아우프", ko: "~에 집중하다", ex: ["Heute konzentriere ich mich auf Cybersicherheit.", "호이테 콘첸트리레 이히 미히 아우프 사이버지혀하이트.", "오늘은 사이버 보안에 집중하겠습니다."] },
-  ]},
-  { title: "그래프·변화 말하기", sub: "Grafiken beschreiben", items: [
-    { en: "steigen", py: "슈타이겐", ko: "오르다, 증가하다", ex: ["Der Umsatz ist um fünfzehn Prozent gestiegen.", "데어 움자츠 이스트 움 퓐프첸 프로첸트 게슈티겐.", "매출이 15% 올랐습니다."] },
-    { en: "sinken", py: "징켄", ko: "떨어지다, 감소하다", ex: ["Die Kosten sind im letzten Quartal leicht gesunken.", "디 코스텐 진트 임 레츠텐 크바르탈 라이히트 게중켄.", "지난 분기 비용이 조금 줄었습니다."] },
-    { en: "sich verdoppeln", py: "지히 페어도펠른", ko: "두 배가 되다", ex: ["Die Nachfrage hat sich seit letztem Jahr verdoppelt.", "디 나흐프라게 하트 지히 자이트 레츠템 야어 페어도펠트.", "수요가 작년 이후 두 배가 되었습니다."] },
-    { en: "stabil bleiben", py: "슈타빌 블라이벤", ko: "안정적으로 유지되다", ex: ["Die Preise sind stabil geblieben.", "디 프라이제 진트 슈타빌 게블리벤.", "가격은 안정적으로 유지되었습니다."] },
-    { en: "der Höchststand", py: "데어 회히스트슈탄트", ko: "최고점", ex: ["Im März hatten die Bestellungen ihren Höchststand.", "임 메르츠 하텐 디 베슈텔룽엔 이렌 회히스트슈탄트.", "3월에 주문이 최고점이었습니다."] },
-    { en: "das Wachstum", py: "다스 박스툼", ko: "성장", ex: ["Wir erwarten starkes Wachstum in Asien.", "비어 에어바르텐 슈타르케스 박스툼 인 아지엔.", "아시아에서 큰 성장을 예상합니다."] },
-    { en: "die Prognose", py: "디 프로그노제", ko: "전망, 예측", ex: ["Die Prognose für nächstes Jahr ist positiv.", "디 프로그노제 퓌어 넥스테스 야어 이스트 포지티프.", "내년 전망은 긍정적입니다."] },
-    { en: "der Umsatz", py: "데어 움자츠", ko: "매출", ex: ["Der Umsatz hat einen Rekord erreicht.", "데어 움자츠 하트 아이넨 레코르트 에어라이히트.", "매출이 기록을 세웠습니다."] },
-    { en: "im Vergleich zu", py: "임 페어글라이히 추", ko: "~와 비교해", ex: ["Im Vergleich zum Vorjahr gibt es zehn Prozent mehr Aufträge.", "임 페어글라이히 춤 포어야어 깁트 에스 첸 프로첸트 메어 아우프트레게.", "작년과 비교해 주문이 10% 많습니다."] },
-    { en: "die x-Achse / die y-Achse", py: "디 익스 악세 / 디 윕실론 악세", ko: "가로축 / 세로축", ex: ["Die y-Achse zeigt die Stückzahl.", "디 윕실론 악세 차이크트 디 슈튁찰.", "세로축은 수량을 보여줍니다."] },
-  ]},
-  { title: "현장에서 바로 쓰는 표현", sub: "Nützliche Sätze", items: [
-    { en: "Ich erkläre kurz, wie es funktioniert.", py: "이히 에어클레레 쿠르츠, 비 에스 풍치오니어트", ko: "어떻게 작동하는지 설명드릴게요." },
-    { en: "Das ist unser neues Produkt.", py: "다스 이스트 운저 노이에스 프로둑트", ko: "이것이 저희 신제품입니다." },
-    { en: "Was ist Ihre Anwendung?", py: "바스 이스트 이레 안벤둥?", ko: "어떤 용도로 쓰시나요?" },
-    { en: "Wie viele Stück brauchen Sie?", py: "비 필레 슈튁 브라우헨 지?", ko: "몇 대(개) 필요하신가요?" },
-    { en: "Wann brauchen Sie es?", py: "반 브라우헨 지 에스?", ko: "언제 필요하신가요?" },
-    { en: "Ich schicke Ihnen das Angebot.", py: "이히 시케 이넨 다스 안게보트", ko: "견적서를 보내드리겠습니다." },
-    { en: "Ich prüfe das und melde mich.", py: "이히 프뤼페 다스 운트 멜데 미히", ko: "확인하고 다시 연락드릴게요." },
-    { en: "Haben Sie Fragen?", py: "하벤 지 프라겐?", ko: "질문 있으신가요?" },
-    { en: "Können Sie mir den Schaltplan schicken?", py: "쾨넨 지 미어 덴 샬트플란 시켄?", ko: "배선도를 보내주실 수 있나요?" },
-    { en: "Die Installation ist sehr einfach.", py: "디 인스탈라치온 이스트 제어 아인파흐", ko: "설치가 아주 쉽습니다." },
-    { en: "Es spart Platz im Schaltschrank.", py: "에스 슈파르트 플라츠 임 샬트슈랑크", ko: "제어반 공간을 절약합니다." },
-    { en: "Es reduziert Stillstandszeiten.", py: "에스 레두치어트 슈틸슈탄츠차이텐", ko: "가동 중단 시간을 줄여줍니다." },
-    { en: "Das Netzwerk ist vor Angriffen geschützt.", py: "다스 네츠베어크 이스트 포어 안그리펜 게쉬츠트", ko: "네트워크가 공격으로부터 보호됩니다." },
-    { en: "Das ist auf Lager.", py: "다스 이스트 아우프 라거", ko: "재고가 있습니다." },
-    { en: "Die Lieferzeit beträgt etwa vier Wochen.", py: "디 리퍼차이트 베트레크트 에트바 피어 보헨", ko: "납기는 약 4주입니다." },
-    { en: "Wir können nächste Woche vorbeikommen.", py: "비어 쾨넨 넥스테 보헤 포어바이코멘", ko: "다음 주에 현장 방문 가능합니다." },
-    { en: "Prüfen wir zuerst den Fehlercode.", py: "프뤼펜 비어 추에어스트 덴 펠러코데", ko: "먼저 에러 코드를 확인해 봅시다." },
-    { en: "Bitte schalten Sie zuerst den Strom ab.", py: "비테 샬텐 지 추에어스트 덴 슈트롬 압", ko: "먼저 전원을 꺼 주세요." },
-    { en: "Vielen Dank für Ihre Bestellung.", py: "필렌 당크 퓌어 이레 베슈텔룽", ko: "주문해 주셔서 감사합니다." },
   ]},
 ];
 
@@ -773,12 +785,34 @@ function phonicsHTML() {
   </div>`).join('');
 }
 
+// 업무 단어: 맨 위 목차 + 분류(cat)별로 묶어서 보여주기. 새 묶음은 cat만 정해서 VOCAB_BASE에 넣으면 목차에 자동으로 들어감.
+function vocabHTML() {
+  const cats = [];
+  VOCAB_BASE.forEach((g, i) => {
+    const name = g.cat || '기타';
+    let c = cats.find(x => x.name === name);
+    if (!c) cats.push(c = { name, groups: [] });
+    c.groups.push({ g, i });
+  });
+  const total = VOCAB_BASE.reduce((n, g) => n + g.items.length, 0);
+  const index = `<div class="vindex" id="vindex"><div class="vindex-head">목차 <small>${total}개 · 누르면 바로 이동</small></div>
+    ${cats.map(c => `<div class="vindex-cat"><div class="vindex-name">${esc(c.name)}</div><div class="vindex-chips">
+      ${c.groups.map(({ g, i }) => `<a class="chip" href="#vg-${i}" data-jump="vg-${i}">${esc(g.title)} <b>${g.items.length}</b></a>`).join('')}
+    </div></div>`).join('')}
+  </div>`;
+  return index + cats.map(c => `<div class="vcat"><div class="vcat-title">${esc(c.name)}</div>
+    ${c.groups.map(({ g, i }) => `<div class="group" id="vg-${i}"><h2>${esc(g.title)} <small>${esc(g.sub || '')}</small><a class="totop" href="#vindex" data-jump="vindex">↑ 목차</a></h2>
+      ${g.items.map(it => cardHTML(it)).join('')}
+    </div>`).join('')}
+  </div>`).join('');
+}
+
 function render() {
   document.getElementById('panel-phonics').innerHTML = phonicsHTML();
   document.getElementById('panel-phrases').innerHTML = groupsHTML(PHRASES);
   document.getElementById('panel-soften').innerHTML = groupsHTML(SOFTEN);
 
-  document.getElementById('panel-vocab').innerHTML = groupsHTML(VOCAB_BASE);
+  document.getElementById('panel-vocab').innerHTML = vocabHTML();
 
   const all = [...PHRASES, ...SOFTEN, ...VOCAB_BASE].flatMap(g => g.items);
   const starredItems = all.filter((it, i, arr) => stars.has(keyOf(it)) && arr.findIndex(x => keyOf(x) === keyOf(it)) === i);
@@ -801,8 +835,18 @@ function applySearch() {
     const hasCards = g.querySelector('.card');
     g.style.display = (!q || !hasCards || shown) ? '' : 'none';
   });
+  document.querySelectorAll('.vcat').forEach(c => {
+    c.style.display = [...c.querySelectorAll('.group')].some(g => g.style.display !== 'none') ? '' : 'none';
+  });
 }
 document.getElementById('q').addEventListener('input', applySearch);
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-jump]');
+  if (!a) return;
+  e.preventDefault();
+  const el = document.getElementById(a.dataset.jump);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
 
 /* ───────────── 탭 ───────────── */
 function showTab(name) {
