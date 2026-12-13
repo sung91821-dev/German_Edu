@@ -737,7 +737,7 @@ const VOCAB_BASE = [
 // 개인추가공부: 따로 질문하며 공부한 내용을 날짜별로 정리. 새 날짜는 STUDY 맨 위에 추가.
 // 각 문장: en = 독일어, py = 한글 발음, ko = 뜻, note = 문법 설명, w = [단어, 한글 발음, 뜻]
 const STUDY = [
-  { date: '2026-12-13', title: '의문사 · 호칭 · 동사 변화 · 초대/약속 표현', groups: [
+  { date: '2026-12-13', title: '의문사 · 호칭 · 동사 변화 · 숫자 · sein/haben · doch', groups: [
     { title: 'W-의문사', sub: 'W-Fragen · 의문사 1번 자리, 동사 2번 자리', items: [
       { en: "Was machst du?", py: "바스 마흐스트 두?", ko: "너 뭐 해?", note: "was = 무엇(what). 의문사(1) + 동사(2) + 주어", w: [["was", "바스", "무엇"], ["machen", "마헨", "하다, 만들다"], ["du", "두", "너"]] },
       { en: "Wo wohnen Sie?", py: "보 보넨 지?", ko: "어디에 사세요?", note: "wo = 어디(에서) – 위치", w: [["wo", "보", "어디"], ["wohnen", "보넨", "살다"]] },
@@ -807,6 +807,71 @@ const STUDY = [
       { en: "Haben Sie am Montag Zeit?", py: "하벤 지 암 몬탁 차이트?", ko: "월요일에 시간 있으세요?", w: [["am Montag", "암 몬탁", "월요일에"], ["die Zeit", "디 차이트", "시간"]] },
       { en: "Geht es um 10 Uhr?", py: "게트 에스 움 첸 우어?", ko: "10시 괜찮으세요?", w: [["um … Uhr", "움 … 우어", "~시에"], ["es geht", "에스 게트", "가능하다, 괜찮다"]] },
       { en: "Ich habe eine Verabredung mit Freunden.", py: "이히 하베 아이네 페어아프레둥 미트 프로인덴.", ko: "친구들과 약속이 있어요.", note: "Termin = 병원·업무 약속, Verabredung = 친구와의 약속", w: [["die Verabredung", "디 페어아프레둥", "(사적인) 약속"], ["mit", "미트", "~와 함께"], ["die Freunde", "디 프로인데", "친구들"]] },
+    ]},
+    { title: '안부 인사 (짧게)', sub: "Wie geht's? · geht's = geht es", items: [
+      { en: "Wie geht's Ihnen?", py: "비 게츠 이넨?", ko: "어떻게 지내세요?", note: "geht's = geht es를 줄인 말. 친구에게는 Wie geht's dir?", w: [["geht's", "게츠", "geht es"], ["Ihnen", "이넨", "당신에게"], ["dir", "디어", "너에게"]] },
+      { en: "Mir geht es gut, danke. Und Ihnen?", py: "미어 게트 에스 구트, 당케. 운트 이넨?", ko: "저는 잘 지내요, 고마워요. 당신은요?", note: "mir = 나에게. '나에게 (일이) 잘 되어간다'는 구조", w: [["mir", "미어", "나에게"], ["gut", "구트", "좋은, 잘"], ["danke", "당케", "고마워요"]] },
+      { en: "Auch gut. / Mir geht es auch gut.", py: "아우흐 구트. / 미어 게트 에스 아우흐 구트.", ko: "저도 잘 지내요.", w: [["auch", "아우흐", "~도, 역시"]] },
+    ]},
+    { title: '숫자 0–100 이상', sub: 'Zahlen', items: [
+      { en: "null, eins, zwei, drei, vier, fünf, sechs", py: "눌, 아인스, 츠바이, 드라이, 피어, 퓐프, 젝스", ko: "0, 1, 2, 3, 4, 5, 6", note: "0~12는 그냥 외우기", w: [["null", "눌", "0"], ["eins", "아인스", "1"], ["sechs", "젝스", "6"]] },
+      { en: "sieben, acht, neun, zehn, elf, zwölf", py: "지벤, 아흐트, 노인, 첸, 엘프, 츠뵐프", ko: "7, 8, 9, 10, 11, 12", w: [["sieben", "지벤", "7"], ["elf", "엘프", "11"], ["zwölf", "츠뵐프", "12"]] },
+      { en: "dreizehn, vierzehn, sechzehn, siebzehn", py: "드라이첸, 피어첸, 제히첸, 집첸", ko: "13, 14, 16, 17", note: "13~19 = 일의 자리 + zehn. 예외: sechzehn(s 빠짐), siebzehn(en 빠짐)", w: [["-zehn", "첸", "십(10)"]] },
+      { en: "zwanzig, dreißig, vierzig, fünfzig, sechzig, siebzig, achtzig, neunzig", py: "츠반치히, 드라이시히, 피어치히, 퓐프치히, 제히치히, 집치히, 아흐트치히, 노인치히", ko: "20, 30, 40, 50, 60, 70, 80, 90", note: "십 단위는 -zig. 30만 dreißig(-ßig)", w: [["-zig", "치히", "~십"], ["dreißig", "드라이시히", "30"]] },
+      { en: "einundzwanzig, fünfunddreißig", py: "아인운트츠반치히, 퓐프운트드라이시히", ko: "21, 35", note: "21~99는 거꾸로! 일의 자리 + und + 십의 자리, 한 단어로. 1은 eins가 아니라 ein", w: [["und", "운트", "그리고"]] },
+      { en: "hundert, tausend, eine Million", py: "훈데르트, 타우젠트, 아이네 밀리온", ko: "100, 1000, 100만", w: [["hundert", "훈데르트", "백"], ["tausend", "타우젠트", "천"], ["die Million", "디 밀리온", "백만"]] },
+      { en: "hundertdreiundzwanzig / tausendzweihundertvierunddreißig", py: "훈데르트드라이운트츠반치히 / 타우젠트츠바이훈데르트피어운트드라이시히", ko: "123 / 1234", note: "큰 수도 전부 한 단어로 붙여 써요" },
+      { en: "zweitausendsechsundzwanzig / neunzehnhundertneunzig", py: "츠바이타우젠트젝스운트츠반치히 / 노인첸훈데르트노인치히", ko: "2026(년) / 1990년", note: "1999년까지의 연도는 '19백 90'처럼 읽어요" },
+      { en: "1.000 = tausend · 2,50 € = zwei Euro fünfzig", py: "타우젠트 · 츠바이 오이로 퓐프치히", ko: "1.000은 천! 2,50€는 2.5유로", note: "⚠️ 독일은 한국과 반대: 천 단위는 점(1.000), 소수점은 쉼표(2,50). 1.000은 1이 아니라 1000이에요" },
+      { en: "Ich bin zweiundzwanzig Jahre alt.", py: "이히 빈 츠바이운트츠반치히 야레 알트.", ko: "저는 22살이에요.", w: [["das Jahr", "다스 야어", "해, 년 (복수 Jahre)"], ["alt", "알트", "나이 든, ~살"]] },
+      { en: "Das kostet tausend Euro.", py: "다스 코스테트 타우젠트 오이로.", ko: "그건 천 유로예요.", w: [["kosten", "코스텐", "값이 ~이다"], ["der Euro", "데어 오이로", "유로"]] },
+    ]},
+    { title: 'sich vorstellen 자기소개하다', sub: '[지히 포어슈텔렌] · 재귀동사 + 분리동사', items: [
+      { en: "Ich stelle mich vor.", py: "이히 슈텔레 미히 포어.", ko: "제 소개를 할게요.", note: "재귀대명사 mich(나 자신을). 분리전철 vor는 문장 맨 끝으로", w: [["stellen", "슈텔렌", "세우다, 놓다"], ["mich", "미히", "나 자신을"], ["vor", "포어", "앞에 (분리전철)"]] },
+      { en: "Darf ich mich vorstellen?", py: "다르프 이히 미히 포어슈텔렌?", ko: "제 소개를 해도 될까요?", note: "조동사 darf가 있으면 vorstellen은 붙은 채로 맨 끝", w: [["dürfen", "뒤르펜", "~해도 된다"]] },
+      { en: "Ich kann mir das vorstellen.", py: "이히 칸 미어 다스 포어슈텔렌.", ko: "그거 상상이 돼요.", note: "sich(3격) etwas vorstellen = ~을 상상하다. 이때는 mich가 아니라 mir", w: [["mir", "미어", "나에게"], ["sich etwas vorstellen", "지히 에트바스 포어슈텔렌", "상상하다"]] },
+    ]},
+    { title: 'wohnen 살다', sub: '[보-넨] · 규칙 동사', items: [
+      { en: "Ich wohne in Seoul. Wo wohnen Sie?", py: "이히 보네 인 서울. 보 보넨 지?", ko: "저는 서울에 살아요. 어디 사세요?", note: "ich wohne, du wohnst, er wohnt, wir wohnen, ihr wohnt, sie/Sie wohnen", w: [["wohnen", "보-넨", "살다, 거주하다"], ["wo", "보", "어디"]] },
+      { en: "Er wohnt bei seinen Eltern.", py: "에어 본트 바이 자이넨 엘턴.", ko: "그는 부모님 집에 살아요.", w: [["bei", "바이", "~의 집에, ~곁에"], ["die Eltern", "디 엘턴", "부모님"]] },
+      { en: "In Berlin wohnt mein Freund.", py: "인 베를린 본트 마인 프로인트.", ko: "베를린에 내 친구가 살아요.", note: "V2: In Berlin이 1번 자리 → 동사 wohnt가 2번, 주어는 그 뒤", w: [["der Freund", "데어 프로인트", "친구"]] },
+      { en: "Ich weiß, dass er in Berlin wohnt.", py: "이히 바이스, 다스 에어 인 베를린 본트.", ko: "그가 베를린에 사는 걸 알아요.", note: "dass 종속절 → 동사 wohnt가 맨 끝", w: [["wissen", "비센", "알다"], ["dass", "다스", "~라는 것"]] },
+      { en: "Ich lebe in Korea.", py: "이히 레베 인 코레아.", ko: "저는 한국에서 살아요(생활해요).", note: "wohnen = 사는 곳(주소), leben = 살다, 생활하다, 살아 있다", w: [["leben", "레벤", "살다, 생활하다"]] },
+    ]},
+    { title: '동사 어간 규칙', sub: 'Konjugation · 발음하기 쉽게 바뀌는 경우', items: [
+      { en: "ich spiele, du spielst, er spielt", py: "이히 슈필레, 두 슈필스트, 에어 슈필트", ko: "나는 논다, 너는 논다, 그는 논다", note: "보통 규칙 동사: 어간 spiel- + e / st / t", w: [["spielen", "슈필렌", "놀다, (운동·악기를) 하다"]] },
+      { en: "du antwortest, er antwortet · du badest, er badet", py: "두 안트보르테스트, 에어 안트보르테트 · 두 바데스트, 에어 바데트", ko: "너는 대답한다, 그는 대답한다 · 너는 목욕한다, 그는 목욕한다", note: "어간이 -t/-d로 끝나면 e를 넣어요 (antwortst ❌ → antwortest ✅)", w: [["antworten", "안트보르텐", "대답하다"], ["baden", "바덴", "목욕하다"]] },
+      { en: "du sitzt, du reist, du grüßt, du tanzt", py: "두 지츠트, 두 라이스트, 두 그뤼스트, 두 탄츠트", ko: "너는 앉아 있다, 여행한다, 인사한다, 춤춘다", note: "어간이 -s/-ß/-z로 끝나면 du에서 s를 빼고 -t만 (sitzst ❌ → sitzt ✅). 철자 주의: grusen ❌ → grüßen ✅", w: [["sitzen", "지첸", "앉아 있다"], ["reisen", "라이젠", "여행하다"], ["grüßen", "그뤼센", "인사하다"], ["tanzen", "탄첸", "춤추다"]] },
+    ]},
+    { title: '모음이 바뀌는 동사', sub: 'du와 er/sie/es에서만 바뀜', items: [
+      { en: "ich nehme, du nimmst, er nimmt", py: "이히 네메, 두 님스트, 에어 님트", ko: "나는 잡는다, 너는 잡는다, 그는 잡는다", note: "e → i", w: [["nehmen", "네멘", "잡다, 가져가다"]] },
+      { en: "ich fahre, du fährst, er fährt", py: "이히 파레, 두 페어스트, 에어 페어트", ko: "나는 (타고) 간다, 너는 간다, 그는 간다", note: "a → ä", w: [["fahren", "파렌", "(타고) 가다"]] },
+      { en: "ich weiß, du weißt, er weiß", py: "이히 바이스, 두 바이스트, 에어 바이스", ko: "나는 안다, 너는 안다, 그는 안다", note: "wissen은 특이: ich와 er 모두 weiß (어미 없음)", w: [["wissen", "비센", "알다"]] },
+      { en: "ich lese, du liest, er liest", py: "이히 레제, 두 리스트, 에어 리스트", ko: "나는 읽는다, 너는 읽는다, 그는 읽는다", note: "e → ie. lesen(읽다)과 lernen(배우다) 헷갈리지 않기", w: [["lesen", "레젠", "읽다"], ["lernen", "레어넨", "배우다"]] },
+      { en: "Wir reisen nach Deutschland. Die Reise ist lang.", py: "비어 라이젠 나흐 도이칠란트. 디 라이제 이스트 랑.", ko: "우리는 독일로 여행 가요. 여행이 길어요.", note: "reisen은 모음이 안 바뀌는 규칙 동사", w: [["reisen", "라이젠", "여행하다"], ["die Reise", "디 라이제", "여행"], ["lang", "랑", "긴"]] },
+    ]},
+    { title: 'sein · haben', sub: '가장 중요한 불규칙 동사', items: [
+      { en: "ich bin, du bist, er ist, wir sind, ihr seid, sie/Sie sind", py: "이히 빈, 두 비스트, 에어 이스트, 비어 진트, 이어 자이트, 지 진트", ko: "~이다 (sein)", note: "bist는 du에만! sind는 wir·sie·Sie. seid(너희는 ~이다)와 seit(~이후로)는 발음이 같지만 다른 단어", w: [["sein", "자인", "~이다, 있다"], ["seit", "자이트", "~이후로"]] },
+      { en: "ich habe, du hast, er hat, wir haben, ihr habt, sie/Sie haben", py: "이히 하베, 두 하스트, 에어 하트, 비어 하벤, 이어 합트, 지 하벤", ko: "가지고 있다 (haben)", w: [["haben", "하벤", "가지다"]] },
+      { en: "Ich habe Hunger. / Ich habe Durst.", py: "이히 하베 훙어. / 이히 하베 두어스트.", ko: "배고파요. / 목말라요.", note: "독일어는 '배고픔을 가지고 있다'라고 말해요", w: [["der Hunger", "데어 훙어", "배고픔"], ["der Durst", "데어 두어스트", "목마름"]] },
+      { en: "Das ist Sabine. Sie ist nett.", py: "다스 이스트 자비-네. 지 이스트 넷.", ko: "이쪽은 자비네예요. 그녀는 친절해요.", note: "Sabine은 여자 이름 → sie", w: [["Sabine", "자비-네", "여자 이름"], ["nett", "넷", "친절한"]] },
+    ]},
+    { title: 'wer · was', sub: '누구 · 무엇', items: [
+      { en: "Wer kommt heute?", py: "베어 콤트 호이테?", ko: "오늘 누가 와요?", note: "wer = 누구 (영어 where 아님!). 동사는 3인칭 단수(kommt)", w: [["wer", "베어", "누구"], ["heute", "호이테", "오늘"]] },
+      { en: "Was ist das?", py: "바스 이스트 다스?", ko: "이게 뭐예요?", note: "was = 무엇 (영어 was 아님!)", w: [["was", "바스", "무엇"]] },
+      { en: "Wen suchst du? / Wem hilfst du?", py: "벤 주흐스트 두? / 벰 힐프스트 두?", ko: "누구를 찾아? / 누구를 도와줘?", note: "wer(누가) → wen(누구를, 4격) → wem(누구에게, 3격)", w: [["suchen", "주헨", "찾다"], ["helfen", "헬펜", "돕다"]] },
+    ]},
+    { title: '자주 쓰는 작은 말', sub: 'dann · toll · doch', items: [
+      { en: "Zuerst esse ich, dann lerne ich.", py: "추에어스트 에세 이히, 단 레어네 이히.", ko: "먼저 밥 먹고, 그다음에 공부해요.", note: "dann [단] = 그다음에/그러면. dann이 1번 자리면 동사 lerne가 2번 (V2). denn(왜냐하면)과 헷갈리지 않기", w: [["zuerst", "추에어스트", "먼저"], ["dann", "단", "그다음에, 그러면"], ["essen", "에센", "먹다"]] },
+      { en: "Dann bis morgen!", py: "단 비스 모르겐!", ko: "그럼 내일 봐요!", w: [["bis", "비스", "~까지"], ["morgen", "모르겐", "내일"]] },
+      { en: "Das ist toll! Berlin ist eine tolle Stadt.", py: "다스 이스트 톨! 베를린 이스트 아이네 톨레 슈타트.", ko: "멋지다! 베를린은 멋진 도시예요.", note: "toll [톨] = 멋진, 대단한. 비슷한 말: super, schön", w: [["toll", "톨", "멋진"], ["die Stadt", "디 슈타트", "도시"]] },
+      { en: "Kommst du nicht? – Doch! / Nein.", py: "콤스트 두 니히트? – 도흐! / 나인.", ko: "너 안 와? – 아니, 가! / 응, 안 가.", note: "부정 질문에 '아니, 해'라고 반대할 때 doch. 한국어 '아니, 가'와 같아요. 하지만 nein은 한국어 '응, 안 가'에 해당해서 한국어와 달라요!", w: [["doch", "도흐", "(부정 질문에) 아니, ~해"], ["nein", "나인", "아니 (안 해)"]] },
+      { en: "Hast du keine Zeit? – Doch, ich habe Zeit!", py: "하스트 두 카이네 차이트? – 도흐, 이히 하베 차이트!", ko: "시간 없어? – 아니, 시간 있어!", w: [["kein", "카인", "~이 없는"], ["die Zeit", "디 차이트", "시간"]] },
+    ]},
+    { title: '피닉스컨택트 본사', sub: 'Phoenix Contact · Blomberg', items: [
+      { en: "Der Hauptsitz von Phoenix Contact ist in Blomberg.", py: "데어 하우프트지츠 폰 피닉스 콘탁트 이스트 인 블롬베르크.", ko: "피닉스컨택트 본사는 블롬베르크에 있어요.", w: [["der Hauptsitz", "데어 하우프트지츠", "본사"], ["von", "폰", "~의"]] },
+      { en: "Blomberg liegt in der Nähe von Bielefeld.", py: "블롬베르크 리크트 인 데어 네에 폰 빌레펠트.", ko: "블롬베르크는 빌레펠트 근처에 있어요.", w: [["liegen", "리겐", "(장소가) 위치하다"], ["in der Nähe von", "인 데어 네에 폰", "~근처에"]] },
+      { en: "Bielefeld gibt es nicht!", py: "빌레펠트 깁트 에스 니히트!", ko: "빌레펠트는 존재하지 않아!", note: "독일에서 유명한 농담 (실제로는 약 33만 명이 사는 도시). es gibt + 4격 = ~이 있다", w: [["es gibt", "에스 깁트", "~이 있다"]] },
     ]},
   ]},
 ];
