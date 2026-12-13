@@ -202,6 +202,7 @@
       <button data-tab="vocab">업무 단어</button>
       <button data-tab="starred">★ 즐겨찾기</button>
       <button data-tab="script">작문 연습</button>
+      <button data-tab="study">개인추가공부</button>
     </div>
   </nav>
 
@@ -217,6 +218,7 @@
     <section class="panel" id="panel-soften"></section>
     <section class="panel" id="panel-vocab"></section>
     <section class="panel" id="panel-starred"></section>
+    <section class="panel" id="panel-study"></section>
     <section class="panel" id="panel-script">
       <div class="group">
         <h2>작문 연습 <small>이 브라우저에 자동 저장돼요</small></h2>
@@ -732,6 +734,79 @@ const VOCAB_BASE = [
   ]},
 ];
 
+// 개인추가공부: 따로 질문하며 공부한 내용을 날짜별로 정리. 새 날짜는 STUDY 맨 위에 추가.
+// 각 문장: en = 독일어, py = 한글 발음, ko = 뜻, note = 문법 설명, w = [단어, 한글 발음, 뜻]
+const STUDY = [
+  { date: '2026-12-13', title: '의문사 · 호칭 · 동사 변화 · 초대/약속 표현', groups: [
+    { title: 'W-의문사', sub: 'W-Fragen · 의문사 1번 자리, 동사 2번 자리', items: [
+      { en: "Was machst du?", py: "바스 마흐스트 두?", ko: "너 뭐 해?", note: "was = 무엇(what). 의문사(1) + 동사(2) + 주어", w: [["was", "바스", "무엇"], ["machen", "마헨", "하다, 만들다"], ["du", "두", "너"]] },
+      { en: "Wo wohnen Sie?", py: "보 보넨 지?", ko: "어디에 사세요?", note: "wo = 어디(에서) – 위치", w: [["wo", "보", "어디"], ["wohnen", "보넨", "살다"]] },
+      { en: "Woher kommen Sie?", py: "보헤어 코멘 지?", ko: "어디 출신이세요? / 어디에서 오셨어요?", note: "woher = 어디에서(출신, 출발점)", w: [["woher", "보헤어", "어디에서"], ["kommen", "코멘", "오다"]] },
+      { en: "Wohin fahren Sie?", py: "보힌 파렌 지?", ko: "어디로 가세요?", note: "wohin = 어디로(방향, 목적지)", w: [["wohin", "보힌", "어디로"], ["fahren", "파렌", "(타고) 가다"]] },
+      { en: "Wer ist das?", py: "베어 이스트 다스?", ko: "이 사람은 누구예요?", note: "wer = 누구(who). 영어 where(어디)와 헷갈리지 않기! 어디는 wo", w: [["wer", "베어", "누구"], ["das", "다스", "이것, 이 사람"]] },
+      { en: "Wie heißen Sie?", py: "비 하이센 지?", ko: "성함이 어떻게 되세요?", note: "wie = 어떻게(how)", w: [["wie", "비", "어떻게"], ["heißen", "하이센", "~라고 불리다"]] },
+      { en: "Wie viel kostet das?", py: "비 필 코스테트 다스?", ko: "이거 얼마예요?", note: "wie viel = 얼마나 많이(how much)", w: [["wie viel", "비 필", "얼마나 많이"], ["kosten", "코스텐", "값이 ~이다"]] },
+      { en: "Wie lange dauert das?", py: "비 랑에 다우어트 다스?", ko: "그거 얼마나 걸려요?", note: "wie lange = 얼마나 오래(how long)", w: [["wie lange", "비 랑에", "얼마나 오래"], ["dauern", "다우언", "(시간이) 걸리다"]] },
+      { en: "Warum lernst du Deutsch? – Weil ich in Deutschland arbeite.", py: "바룸 레언스트 두 도이취? – 바일 이히 인 도이칠란트 아르바이테.", ko: "왜 독일어를 배워? – 독일에서 일하니까.", note: "warum = 왜. 대답은 weil(왜냐하면) + … + 동사 맨 끝(arbeite)", w: [["warum", "바룸", "왜"], ["lernen", "레어넨", "배우다"], ["weil", "바일", "왜냐하면"], ["arbeiten", "아르바이텐", "일하다"]] },
+    ]},
+    { title: 'er · sie · es · Sie', sub: 'Pronomen · 사람뿐 아니라 사물도 문법적 성으로', items: [
+      { en: "Der Tisch ist neu. Er ist groß.", py: "데어 티쉬 이스트 노이. 에어 이스트 그로스.", ko: "그 책상은 새것이에요. 그것은 커요.", note: "der 단어 → er. 사물이라도 er(그)로 받아요", w: [["der Tisch", "데어 티쉬", "책상"], ["neu", "노이", "새로운"], ["groß", "그로스", "큰"]] },
+      { en: "Die Lampe ist alt. Sie ist schön.", py: "디 람페 이스트 알트. 지 이스트 쇤.", ko: "그 램프는 오래됐어요. 그것은 예뻐요.", note: "die 단어 → sie", w: [["die Lampe", "디 람페", "램프"], ["alt", "알트", "오래된"], ["schön", "쇤", "예쁜"]] },
+      { en: "Das Auto ist teuer. Es ist rot.", py: "다스 아우토 이스트 토이어. 에스 이스트 로트.", ko: "그 차는 비싸요. 그것은 빨간색이에요.", note: "das 단어 → es", w: [["das Auto", "다스 아우토", "자동차"], ["teuer", "토이어", "비싼"], ["rot", "로트", "빨간"]] },
+      { en: "Anna und Tom kommen aus Berlin. Sie sind nett.", py: "아나 운트 톰 코멘 아우스 베를린. 지 진트 넷.", ko: "안나와 톰은 베를린 출신이에요. 그들은 친절해요.", note: "소문자 sie + sind = 그들(they)", w: [["sie sind", "지 진트", "그들은 ~이다"], ["nett", "넷", "친절한"]] },
+      { en: "Sind Sie Herr Kim?", py: "진트 지 헤어 킴?", ko: "김 선생님이세요?", note: "대문자 Sie = 존댓말 '당신'. 동사는 sie(그들)와 같은 sind", w: [["Sie", "지", "당신(존댓말)"], ["sein", "자인", "~이다"]] },
+    ]},
+    { title: '호칭', sub: 'die Anrede [안-레-데] · 강세는 AN', items: [
+      { en: "Guten Tag, Herr Kim!", py: "구텐 탁, 헤어 킴!", ko: "안녕하세요, 김 선생님!", note: "Herr = 영어 Mr. (남성). 뒤에 성(姓)을 붙여요", w: [["der Herr", "데어 헤어", "~씨(남성), 신사"]] },
+      { en: "Guten Tag, Frau Müller!", py: "구텐 탁, 프라우 뮐러!", ko: "안녕하세요, 뮐러 씨!", note: "Frau = Ms./Mrs. 결혼 여부와 상관없이 써요. Fräulein(아가씨)은 지금은 안 써요", w: [["die Frau", "디 프라우", "~씨(여성), 여자"]] },
+      { en: "Ich kenne Herrn Kim.", py: "이히 케네 헤언 킴.", ko: "저는 김 선생님을 알아요.", note: "목적어(4격)일 때 Herr → Herrn", w: [["kennen", "케넨", "알다"], ["Herrn", "헤언", "Herr의 4격"]] },
+      { en: "Sehr geehrter Herr Kim, / Sehr geehrte Frau Müller,", py: "제어 게에어터 헤어 킴, / 제어 게에어테 프라우 뮐러,", ko: "친애하는 김 선생님께, / 친애하는 뮐러 님께,", note: "격식 있는 편지·메일 첫머리. 남성은 geehrter, 여성은 geehrte", w: [["sehr", "제어", "매우"], ["geehrt", "게에어트", "존경하는"]] },
+      { en: "Duzen oder siezen?", py: "두첸 오더 지첸?", ko: "반말(du)로 할까요, 존댓말(Sie)로 할까요?", note: "du = 친구·가족, Sie = 처음 보는 사람·업무. 호칭(Anrede)에 포함돼요", w: [["duzen", "두첸", "du로 말하다"], ["siezen", "지첸", "Sie로 말하다"], ["oder", "오더", "또는"]] },
+    ]},
+    { title: 'machen 동사 변화', sub: 'Konjugation · 어간 mach- + 어미', items: [
+      { en: "ich mache, du machst, er/sie/es macht", py: "이히 마헤, 두 마흐스트, 에어/지/에스 마흐트", ko: "나는 한다, 너는 한다, 그/그녀/그것은 한다", note: "철자 주의: marchst ❌ → machst ✅ (r 없음). 어간 = 원형 machen에서 -en을 뺀 mach-", w: [["-e", "에", "ich 어미"], ["-st", "스트", "du 어미"], ["-t", "트", "er/sie/es 어미"]] },
+      { en: "wir machen, ihr macht, sie/Sie machen", py: "비어 마헨, 이어 마흐트, 지 마헨", ko: "우리는 한다, 너희는 한다, 그들/당신은 한다", note: "wir·sie·Sie 형태는 원형(machen)과 똑같아요", w: [["wir", "비어", "우리"], ["ihr", "이어", "너희"], ["sie/Sie", "지", "그들/당신"]] },
+      { en: "Wir machen eine Pause.", py: "비어 마헨 아이네 파우제.", ko: "우리 잠깐 쉬어요.", w: [["die Pause", "디 파우제", "휴식"]] },
+    ]},
+    { title: '이름·번호를 물을 때는 wie', sub: 'Wie ist …? · 한국어 "어떻게 되세요?"와 같은 느낌', items: [
+      { en: "Wie ist Ihr Familienname?", py: "비 이스트 이어 파밀리엔나메?", ko: "성이 어떻게 되세요?", note: "was(무엇)가 아니라 wie! 이름·번호·주소는 wie로 물어요", w: [["Ihr", "이어", "당신의"], ["der Familienname", "데어 파밀리엔나메", "성(姓)"]] },
+      { en: "Wie ist Ihre Telefonnummer?", py: "비 이스트 이레 텔레폰누머?", ko: "전화번호가 어떻게 되세요?", w: [["die Telefonnummer", "디 텔레폰누머", "전화번호"]] },
+      { en: "Wie ist Ihre Adresse?", py: "비 이스트 이레 아드레세?", ko: "주소가 어떻게 되세요?", w: [["die Adresse", "디 아드레세", "주소"]] },
+      { en: "Wie spät ist es?", py: "비 슈페트 이스트 에스?", ko: "지금 몇 시예요?", w: [["spät", "슈페트", "늦은"]] },
+    ]},
+    { title: '장소 전치사 in · im · nach', sub: 'Präpositionen', items: [
+      { en: "Ich wohne in Seoul.", py: "이히 보네 인 서울.", ko: "저는 서울에 살아요.", note: "in = ~안에, ~에", w: [["in", "인", "~에, ~안에"], ["wohnen", "보넨", "살다"]] },
+      { en: "Ich bin im Büro.", py: "이히 빈 임 뷔로.", ko: "저는 사무실에 있어요.", note: "im = in + dem", w: [["im", "임", "in dem"], ["das Büro", "다스 뷔로", "사무실"]] },
+      { en: "Ich fahre nach Deutschland.", py: "이히 파레 나흐 도이칠란트.", ko: "저는 독일에 가요.", note: "나라·도시로 갈 때는 nach", w: [["nach", "나흐", "~로(나라·도시)"], ["fahren", "파렌", "가다"]] },
+    ]},
+    { title: '안부 묻고 답하기', sub: 'Wie geht es …?', items: [
+      { en: "Wie geht es Ihnen? – Gut, danke. Und Ihnen?", py: "비 게트 에스 이넨? – 구트, 당케. 운트 이넨?", ko: "어떻게 지내세요? – 잘 지내요, 고마워요. 당신은요?", note: "Ihnen = Sie의 3격(~에게)", w: [["gehen", "게엔", "가다, (일이) 되어가다"], ["gut", "구트", "좋은"], ["Ihnen", "이넨", "당신에게"]] },
+      { en: "Wie geht es dir? – Gut, danke. Und dir?", py: "비 게트 에스 디어? – 구트, 당케. 운트 디어?", ko: "어떻게 지내? – 잘 지내, 고마워. 너는?", note: "dir = du의 3격. 친구 사이", w: [["dir", "디어", "너에게"], ["und", "운트", "그리고"]] },
+    ]},
+    { title: '시험 문제 지시문', sub: 'Aufgaben', items: [
+      { en: "Welche Frage passt?", py: "벨헤 프라게 파스트?", ko: "어떤 질문이 맞나요?", w: [["welche", "벨헤", "어떤"], ["die Frage", "디 프라게", "질문"], ["passen", "파센", "맞다, 어울리다"]] },
+      { en: "Das ist ein Beispiel für die Prüfung.", py: "다스 이스트 아인 바이슈필 퓌어 디 프뤼풍.", ko: "이것은 시험 예시예요.", note: "Beispiel für (die) Prüfung = 시험 예시. 움라우트를 못 쓸 때는 ü → ue (fuer, Pruefung)", w: [["das Beispiel", "다스 바이슈필", "예시 (zum Beispiel = 예를 들어)"], ["für", "퓌어", "~을 위한"], ["die Prüfung", "디 프뤼풍", "시험 (prüfen = 검사하다)"]] },
+      { en: "Wählen Sie die richtige Ergänzung.", py: "벨렌 지 디 리히티게 에어겐충.", ko: "알맞은 보충어를 고르세요.", note: "명령문: 동사(wählen)가 맨 앞 + Sie", w: [["wählen", "벨렌", "고르다"], ["richtig", "리히티히", "올바른"], ["die Ergänzung", "디 에어겐충", "보충(어)"]] },
+    ]},
+    { title: '초대에 답하기', sub: 'Antwort zu einer Einladung', items: [
+      { en: "Vielen Dank für die Einladung!", py: "필렌 당크 퓌어 디 아인라둥!", ko: "초대해 주셔서 정말 감사해요!", w: [["vielen Dank", "필렌 당크", "정말 고마워요"], ["für", "퓌어", "~에 대해"], ["die Einladung", "디 아인라둥", "초대"]] },
+      { en: "Ich komme gern.", py: "이히 코메 게언.", ko: "기꺼이 갈게요.", w: [["kommen", "코멘", "오다, 가다"], ["gern", "게언", "기꺼이"]] },
+      { en: "Leider kann ich nicht kommen.", py: "라이더 칸 이히 니히트 코멘.", ko: "아쉽지만 갈 수 없어요.", note: "leider가 1번 자리 → 동사 kann이 2번, 주어 ich는 그 뒤 (V2). kommen은 맨 끝", w: [["leider", "라이더", "유감스럽게도"], ["können", "쾨넨", "~할 수 있다"], ["nicht", "니히트", "~않다"]] },
+    ]},
+    { title: '정보 요청하기', sub: 'Um Information bitten · um … bitten = ~을 부탁하다', items: [
+      { en: "Können Sie mir bitte helfen?", py: "쾨넨 지 미어 비테 헬펜?", ko: "저 좀 도와주시겠어요?", w: [["mir", "미어", "나에게"], ["bitte", "비테", "부디, 제발"], ["helfen", "헬펜", "돕다"]] },
+      { en: "Ich hätte gern eine Information.", py: "이히 헤테 게언 아이네 인포르마치온.", ko: "정보를 좀 얻고 싶은데요.", note: "ich hätte gern = ~을 원해요(공손한 표현)", w: [["hätte gern", "헤테 게언", "~을 갖고 싶다"], ["die Information", "디 인포르마치온", "정보"]] },
+      { en: "Wissen Sie, wo der Bahnhof ist?", py: "비센 지, 보 데어 반호프 이스트?", ko: "기차역이 어디 있는지 아세요?", note: "wo 뒤는 종속절 → 동사 ist가 맨 끝으로", w: [["wissen", "비센", "알다"], ["der Bahnhof", "데어 반호프", "기차역"]] },
+    ]},
+    { title: '약속 잡기', sub: 'Termin vereinbaren', items: [
+      { en: "Ich möchte einen Termin vereinbaren.", py: "이히 뫼히테 아이넨 테어민 페어아인바렌.", ko: "약속(예약)을 잡고 싶어요.", note: "조동사 möchte는 2번 자리, 원형 vereinbaren은 맨 끝", w: [["möchten", "뫼히텐", "~하고 싶다"], ["der Termin", "데어 테어민", "(공식) 약속, 예약"], ["vereinbaren", "페어아인바렌", "정하다, 합의하다"]] },
+      { en: "Haben Sie am Montag Zeit?", py: "하벤 지 암 몬탁 차이트?", ko: "월요일에 시간 있으세요?", w: [["am Montag", "암 몬탁", "월요일에"], ["die Zeit", "디 차이트", "시간"]] },
+      { en: "Geht es um 10 Uhr?", py: "게트 에스 움 첸 우어?", ko: "10시 괜찮으세요?", w: [["um … Uhr", "움 … 우어", "~시에"], ["es geht", "에스 게트", "가능하다, 괜찮다"]] },
+      { en: "Ich habe eine Verabredung mit Freunden.", py: "이히 하베 아이네 페어아프레둥 미트 프로인덴.", ko: "친구들과 약속이 있어요.", note: "Termin = 병원·업무 약속, Verabredung = 친구와의 약속", w: [["die Verabredung", "디 페어아프레둥", "(사적인) 약속"], ["mit", "미트", "~와 함께"], ["die Freunde", "디 프로인데", "친구들"]] },
+    ]},
+  ]},
+];
+
 /* ───────────── 저장소 (이 브라우저에만) ───────────── */
 const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
@@ -750,11 +825,12 @@ function cardHTML(it, opts = {}) {
   const main = it.from
     ? `<div class="pair"><div class="from">${esc(it.from)}</div><div class="arrow">→</div><div class="en">${esc(it.en)}</div></div>`
     : `<div class="en">${esc(it.en)}</div>`;
-  return `<div class="card" data-search="${esc(norm(it.en + ' ' + (it.py||'') + ' ' + it.ko + ' ' + (it.from||'') + ' ' + (it.note||'') + ' ' + (it.ex ? it.ex.join(' ') : '')))}">
+  return `<div class="card" data-search="${esc(norm(it.en + ' ' + (it.py||'') + ' ' + it.ko + ' ' + (it.from||'') + ' ' + (it.note||'') + ' ' + (it.ex ? it.ex.join(' ') : '') + ' ' + (it.w ? it.w.flat().join(' ') : '')))}">
     <div class="body">${main}
       ${it.py ? `<div class="py">${esc(it.py)}</div>` : ''}
       <div class="ko">${esc(it.ko)}</div>
       ${it.note ? `<div class="note">${esc(it.note)}</div>` : ''}
+      ${!it.ex && it.w ? `<div class="ex-w">${it.w.map(x => `<span class="wd"><b>${esc(x[0])}</b> <i>${esc(x[1])}</i> ${esc(x[2])}</span>`).join('')}</div>` : ''}
       ${it.ex ? `<div class="ex"><div class="ex-s"><span class="ex-tag">예문</span>${esc(it.ex[0])} <button class="exsay" data-act="say" data-text="${esc(it.ex[0])}" title="예문 듣기">🔊</button></div><div class="ex-py">${esc(it.ex[1])}</div><div class="ex-ko">${esc(it.ex[2])}</div>${it.w ? `<div class="ex-w">${it.w.map(x => `<span class="wd"><b>${esc(x[0])}</b> <i>${esc(x[1])}</i> ${esc(x[2])}</span>`).join('')}</div>` : ''}</div>` : ''}
     </div>
     <div class="actions">
@@ -811,14 +887,23 @@ function vocabHTML() {
   </div>`).join('');
 }
 
+// 개인추가공부: 날짜별로 묶어서, 최신 날짜가 위에
+function studyHTML() {
+  return `<p class="hint" style="margin-top:20px">따로 질문하며 공부한 내용을 날짜별로 모아둔 곳이에요. 문장마다 뜻·문법 설명·주요 단어가 있어요.</p>` +
+    STUDY.map(d => `<div class="vcat"><div class="vcat-title">${esc(d.date)} · ${esc(d.title)}</div>
+      ${groupsHTML(d.groups)}
+    </div>`).join('');
+}
+
 function render() {
   document.getElementById('panel-phonics').innerHTML = phonicsHTML();
   document.getElementById('panel-phrases').innerHTML = groupsHTML(PHRASES);
   document.getElementById('panel-soften').innerHTML = groupsHTML(SOFTEN);
 
   document.getElementById('panel-vocab').innerHTML = vocabHTML();
+  document.getElementById('panel-study').innerHTML = studyHTML();
 
-  const all = [...PHRASES, ...SOFTEN, ...VOCAB_BASE].flatMap(g => g.items);
+  const all = [...PHRASES, ...SOFTEN, ...VOCAB_BASE, ...STUDY.flatMap(d => d.groups)].flatMap(g => g.items);
   const starredItems = all.filter((it, i, arr) => stars.has(keyOf(it)) && arr.findIndex(x => keyOf(x) === keyOf(it)) === i);
   document.getElementById('panel-starred').innerHTML = groupsHTML([{ title: '즐겨찾기', sub: '발표 전에 빠르게 훑어보기', items: starredItems, empty: '☆를 눌러 자주 볼 문장을 모아두세요.' }]);
 
