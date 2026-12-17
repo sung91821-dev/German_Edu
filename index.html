@@ -737,6 +737,56 @@ const VOCAB_BASE = [
 // 개인추가공부: 따로 질문하며 공부한 내용을 날짜별로 정리. 새 날짜는 STUDY 맨 위에 추가.
 // 각 문장: en = 독일어, py = 한글 발음, ko = 뜻, note = 문법 설명, w = [단어, 한글 발음, 뜻]
 const STUDY = [
+  { date: '2026-12-17', title: '단어 어미(성 구별) · jetzt/gleich · wir · leider/kein · 발음', groups: [
+    { title: '① 남성(der) 어미: 사람·도구', sub: '-er · -ling', items: [
+      { en: "der Lehrer · der Spieler", py: "데어 레러 · 데어 슈필러", ko: "선생님 · 선수", note: "-er [어] = ~하는 사람/도구. lehren(가르치다) → Lehrer, spielen(놀다) → Spieler", w: [["lehren", "레렌", "가르치다"], ["spielen", "슈필렌", "놀다, 경기하다"]] },
+      { en: "der Lehrling · der Frühling", py: "데어 레얼링 · 데어 프륄링", ko: "견습생 · 봄", note: "-ling [링] = ~한 사람, 작거나 낮춤 느낌. früh(이른) → Frühling", w: [["früh", "프뤼", "이른"]] },
+    ]},
+    { title: '② 여성(die) 어미: 추상명사', sub: '-ung · -heit · -keit · -schaft · -ei → 무조건 die!', items: [
+      { en: "die Wohnung · die Übung", py: "디 보눙 · 디 위붕", ko: "집 · 연습", note: "-ung [웅] = 동사를 명사로. wohnen(살다), üben(연습하다)", w: [["wohnen", "보넨", "살다"], ["üben", "위벤", "연습하다"]] },
+      { en: "die Freiheit · die Gesundheit", py: "디 프라이하이트 · 디 게준트하이트", ko: "자유 · 건강", note: "-heit [하이트] = 형용사를 성질 명사로. frei(자유로운), gesund(건강한)", w: [["frei", "프라이", "자유로운"], ["gesund", "게준트", "건강한"]] },
+      { en: "die Freundlichkeit · die Möglichkeit", py: "디 프로인틀리히카이트 · 디 뫼클리히카이트", ko: "친절함 · 가능성", note: "-keit [카이트] = -heit와 같은 뜻, 주로 -ig/-lich/-bar 뒤에", w: [["möglich", "뫼클리히", "가능한"]] },
+      { en: "die Freundschaft · die Mannschaft", py: "디 프로인트샤프트 · 디 만샤프트", ko: "우정 · 팀", note: "-schaft [샤프트] = 집단, 관계", w: [["der Mann", "데어 만", "남자"]] },
+      { en: "die Bäckerei · die Polizei", py: "디 베커라이 · 디 폴리차이", ko: "빵집 · 경찰", note: "-ei [아이] = 장소, 행위. 강세는 '아이'에", w: [["backen", "바켄", "굽다"]] },
+    ]},
+    { title: '③ 중성(das) 어미', sub: '-chen · -lein · -tum · -um → 축소형 -chen/-lein은 무조건 das!', items: [
+      { en: "das Mädchen · das Brötchen", py: "다스 매트헨 · 다스 브뢰트헨", ko: "소녀 · 작은 빵(롤빵)", note: "-chen [헨] = 작은 것(축소형). 원래 단어가 뭐든 무조건 das! 모음은 보통 움라우트로 (Brot → Brötchen)", w: [["das Brot", "다스 브로트", "빵"], ["die Magd", "디 막트", "하녀(옛말, Mädchen의 어원)"]] },
+      { en: "das Büchlein · das Fräulein", py: "다스 뷔히라인 · 다스 프로일라인", ko: "작은 책 · 아가씨(옛말)", note: "-lein [라인] = -chen과 같은 축소형, 무조건 das. Buch(책) → Büchlein, Frau → Fräulein", w: [["das Buch", "다스 부흐", "책"]] },
+      { en: "das Eigentum · das Christentum", py: "다스 아이겐툼 · 다스 크리스텐툼", ko: "소유물, 재산 · 기독교", note: "-tum [툼] = 상태, 집단. 대부분 das. 예외: der Irrtum [이어툼] 착각, der Reichtum [라이히툼] 부", w: [["eigen", "아이겐", "자신의"], ["der Irrtum", "데어 이어툼", "착각, 실수"], ["der Reichtum", "데어 라이히툼", "부, 풍부함"]] },
+      { en: "das Studium · das Museum · das Zentrum", py: "다스 슈투디움 · 다스 무제움 · 다스 첸트룸", ko: "대학 공부 · 박물관 · 중심", note: "-um [움] = 라틴어에서 온 외래어, das", w: [["studieren", "슈투디렌", "대학에서 공부하다"]] },
+    ]},
+    { title: '참고: 형용사 어미', sub: '-ig · -lich · 명사가 아니라 성 없음', items: [
+      { en: "lustig · sonnig", py: "루스티히 · 조니히", ko: "재미있는 · 화창한", note: "-ig [이히] = ~이 있는, ~한. Lust(즐거움) → lustig, Sonne(해) → sonnig", w: [["die Lust", "디 루스트", "즐거움, 의욕"], ["die Sonne", "디 조네", "해"]] },
+      { en: "freundlich · täglich", py: "프로인틀리히 · 테클리히", ko: "친절한 · 매일의", note: "-lich [리히] = ~스러운, ~의. -ich만 따로 쓰지 않고 -lich로 써요", w: [["der Freund", "데어 프로인트", "친구"], ["der Tag", "데어 탁", "날, 낮"]] },
+    ]},
+    { title: 'jetzt vs gleich', sub: '지금 vs 곧', items: [
+      { en: "Ich komme jetzt.", py: "이히 코메 옛츠트.", ko: "나 지금 가.", note: "jetzt = 바로 지금", w: [["jetzt", "옛츠트", "지금"], ["kommen", "코멘", "오다, 가다"]] },
+      { en: "Ich komme gleich.", py: "이히 코메 글라이히.", ko: "나 곧 갈게. / 금방 갈게요!", note: "gleich = 곧, 금방 (아주 가까운 미래)", w: [["gleich", "글라이히", "곧; 같은"]] },
+      { en: "Jetzt regnet es.", py: "옛츠트 레크네트 에스.", ko: "지금 비가 와.", note: "V2 어순: jetzt(1) + 동사 regnet(2) + 주어 es", w: [["regnen", "레크넨", "비가 오다"], ["es", "에스", "비인칭 주어"]] },
+      { en: "Der Film beginnt gleich.", py: "데어 필름 베긴트 글라이히.", ko: "영화가 곧 시작해.", w: [["der Film", "데어 필름", "영화"], ["beginnen", "베기넨", "시작하다"]] },
+      { en: "Wir haben das gleiche Auto.", py: "비어 하벤 다스 글라이헤 아우토.", ko: "우리는 같은 차를 가지고 있어.", note: "형용사 gleich = 같은", w: [["das Auto", "다스 아우토", "자동차"]] },
+    ]},
+    { title: 'wir (우리)', sub: '1인칭 복수 · 동사는 원형과 같은 -en', items: [
+      { en: "Wir lernen Deutsch.", py: "비어 레어넨 도이취.", ko: "우리는 독일어를 배워.", w: [["wir", "비어", "우리(는)"], ["lernen", "레어넨", "배우다"], ["Deutsch", "도이취", "독일어"]] },
+      { en: "Jetzt gehen wir.", py: "옛츠트 게엔 비어.", ko: "이제 우리 가자/간다.", note: "V2 어순: jetzt(1) + gehen(2), 주어 wir는 동사 뒤로", w: [["gehen", "게엔", "가다"]] },
+      { en: "wir · uns · unser", py: "비어 · 운스 · 운저", ko: "우리가 · 우리를/우리에게 · 우리의", note: "주격 wir, 목적격·여격 uns, 소유 unser", w: [["uns", "운스", "우리를, 우리에게"], ["unser", "운저", "우리의"]] },
+    ]},
+    { title: 'leider · kein · nicht', sub: '유감스럽게도 · 명사 부정 kein / 동사·형용사 부정 nicht', items: [
+      { en: "Ich habe leider keine Zeit.", py: "이히 하베 라이더 카이네 차이트.", ko: "아쉽게도 나는 시간이 없어.", note: "leider = 유감스럽게도, kein = ~이 없는(명사 부정)", w: [["leider", "라이더", "유감스럽게도"], ["keine", "카이네", "kein의 여성형"], ["die Zeit", "디 차이트", "시간"]] },
+      { en: "Leider habe ich kein Auto.", py: "라이더 하베 이히 카인 아우토.", ko: "유감스럽게도 나는 차가 없어.", note: "V2 어순: leider(1) + habe(2) + ich", w: [["kein", "카인", "~이 없는"], ["haben", "하벤", "가지다"]] },
+      { en: "Leider nicht.", py: "라이더 니히트.", ko: "아쉽게도 아니야.", note: "명사는 kein(kein Auto, keine Zeit), 동사·형용사는 nicht", w: [["nicht", "니히트", "아니다"]] },
+    ]},
+    { title: '발음 기초', sub: 'ei · -er · z · ch', items: [
+      { en: "ei → [아이]", py: "라이더, 카인, 차이트", ko: "ei는 항상 '아이'", note: "'에이'가 아니라 '아이' (leider, kein, Zeit)", w: [["leider", "라이더", "유감스럽게도"]] },
+      { en: "-er → [어]", py: "라이더, 레러", ko: "끝의 -er은 약한 '어'", note: "끝 r은 거의 안 들려요", w: [["der Lehrer", "데어 레러", "선생님"]] },
+      { en: "z → [ㅊ/ㅉ]", py: "차이트", ko: "z는 'ㅊ/ㅉ' 소리", w: [["die Zeit", "디 차이트", "시간"]] },
+      { en: "ch → [히]", py: "니히트, 이히", ko: "목 안쪽에서 바람 내는 '히'", w: [["ich", "이히", "나"]] },
+    ]},
+    { title: 'Helmut · der Helm', sub: '이름과 헷갈리는 단어', items: [
+      { en: "Helmut kommt gleich.", py: "헬무트 콤트 글라이히.", ko: "헬무트가 곧 와.", note: "Helmut = 독일 남자 이름, 강세는 '헬'", w: [["Helmut", "헬무트", "남자 이름"]] },
+      { en: "Das ist Helmut.", py: "다스 이스트 헬무트.", ko: "이 사람은 헬무트야.", note: "der Helm [헬름] = 헬멧 (이름과 헷갈리지 않기)", w: [["der Helm", "데어 헬름", "헬멧"]] },
+    ]},
+  ]},
   { date: '2026-12-13', title: '의문사 · 호칭 · 동사 변화 · 숫자 · sein/haben · doch', groups: [
     { title: 'W-의문사', sub: 'W-Fragen · 의문사 1번 자리, 동사 2번 자리', items: [
       { en: "Was machst du?", py: "바스 마흐스트 두?", ko: "너 뭐 해?", note: "was = 무엇(what). 의문사(1) + 동사(2) + 주어", w: [["was", "바스", "무엇"], ["machen", "마헨", "하다, 만들다"], ["du", "두", "너"]] },
