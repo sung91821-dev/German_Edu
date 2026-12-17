@@ -738,6 +738,11 @@ const VOCAB_BASE = [
 // 각 문장: en = 독일어, py = 한글 발음, ko = 뜻, note = 문법 설명, w = [단어, 한글 발음, 뜻]
 const STUDY = [
   { date: '2026-12-17', title: '단어 어미(성 구별) · jetzt/gleich · wir · leider/kein · 발음', groups: [
+    { title: '사전 표기 r · e · s', sub: '관사의 마지막 글자 = 명사의 성 (단어장·사전 표기)', items: [
+      { en: "r Mann · r Lehrer", py: "데어 만 · 데어 레러", ko: "남자 · 선생님", note: "r = der(남성)의 마지막 글자. 단어장에 r이 있으면 der로 외우기", w: [["r", "에르", "= der (남성)"], ["der Mann", "데어 만", "남자"]] },
+      { en: "e Frau · e Wohnung", py: "디 프라우 · 디 보눙", ko: "여자 · 집", note: "e = die(여성). 예: 'e Zeit' → die Zeit. -ung로 끝나면 e!", w: [["e", "에", "= die (여성)"], ["die Frau", "디 프라우", "여자"]] },
+      { en: "s Kind · s Mädchen", py: "다스 킨트 · 다스 매트헨", ko: "아이 · 소녀", note: "s = das(중성). -chen으로 끝나면 s! 어미 규칙과 같이 보면 성 외우기가 쉬워요", w: [["s", "에스", "= das (중성)"], ["das Kind", "다스 킨트", "아이"]] },
+    ]},
     { title: '① 남성(der) 어미: 사람·도구', sub: '-er · -ling', items: [
       { en: "der Lehrer · der Spieler", py: "데어 레러 · 데어 슈필러", ko: "선생님 · 선수", note: "-er [어] = ~하는 사람/도구. lehren(가르치다) → Lehrer, spielen(놀다) → Spieler", w: [["lehren", "레렌", "가르치다"], ["spielen", "슈필렌", "놀다, 경기하다"]] },
       { en: "der Lehrling · der Frühling", py: "데어 레얼링 · 데어 프륄링", ko: "견습생 · 봄", note: "-ling [링] = ~한 사람, 작거나 낮춤 느낌. früh(이른) → Frühling", w: [["früh", "프뤼", "이른"]] },
