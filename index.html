@@ -200,6 +200,7 @@
       <button data-tab="phonics">발음 규칙</button>
       <button data-tab="soften">공손하게 말하기</button>
       <button data-tab="vocab">업무 단어</button>
+      <button data-tab="office">회사 대화·농담</button>
       <button data-tab="starred">★ 즐겨찾기</button>
       <button data-tab="script">작문 연습</button>
       <button data-tab="study">개인추가공부</button>
@@ -217,6 +218,7 @@
     <section class="panel" id="panel-phonics"></section>
     <section class="panel" id="panel-soften"></section>
     <section class="panel" id="panel-vocab"></section>
+    <section class="panel" id="panel-office"></section>
     <section class="panel" id="panel-starred"></section>
     <section class="panel" id="panel-study"></section>
     <section class="panel" id="panel-script">
@@ -931,6 +933,73 @@ const STUDY = [
   ]},
 ];
 
+// 회사에서 자주 쓰는 말: 업무 중 가볍게 주고받는 말과 농담
+const OFFICE = [
+  { title: "출근·아침 인사", sub: "Morgens im Büro", items: [
+    { en: "Morgen! Hattest du ein schönes Wochenende?", py: "모르겐! 하테스트 두 아인 쇠네스 보헨엔데?", ko: "좋은 아침이에요! 주말 잘 보내셨어요?", note: "월요일 아침 단골 인사 · 동료끼리는 보통 du(반말)를 써요" },
+    { en: "Wie läuft's?", py: "비 로이프츠?", ko: "요즘 어때요?" },
+    { en: "Ganz gut. Viel zu tun, wie immer.", py: "간츠 구트. 필 추 툰, 비 이머.", ko: "나쁘지 않아요. 늘 그렇듯 바빠요." },
+    { en: "Heute Morgen war total viel Verkehr.", py: "호이테 모르겐 바 토탈 필 페어케어.", ko: "오늘 아침에 차가 엄청 막혔어요." },
+    { en: "Heute ist es echt kalt, oder?", py: "호이테 이스트 에스 에히트 칼트, 오더?", ko: "오늘 진짜 춥죠?", note: "날씨 얘기는 어느 나라에서나 무난한 시작" },
+    { en: "Endlich Freitag! Hast du Pläne fürs Wochenende?", py: "엔틀리히 프라이탁! 하스트 두 플레네 퓌어스 보헨엔데?", ko: "드디어 금요일이네요! 주말에 계획 있어요?" },
+    { en: "Schönen Feierabend! Bis morgen.", py: "쇠넨 파이어아벤트! 비스 모르겐.", ko: "수고하셨어요! 내일 봬요.", note: "퇴근할 때 인사 · Feierabend = 퇴근 후 쉬는 시간" },
+  ]},
+  { title: "업무 중 짧게 주고받는 말", sub: "Kurz bei der Arbeit", items: [
+    { en: "Hast du kurz Zeit?", py: "하스트 두 쿠르츠 차이트?", ko: "잠깐 시간 괜찮으세요?" },
+    { en: "Kurze Frage.", py: "쿠르체 프라게.", ko: "잠깐 하나만 물어볼게요." },
+    { en: "Kannst du dir das mal anschauen?", py: "칸스트 두 디어 다스 말 안샤우엔?", ko: "이거 좀 봐줄 수 있어요?" },
+    { en: "Alles klar, mache ich sofort.", py: "알레스 클라, 마헤 이히 조포르트.", ko: "알겠어요, 바로 할게요." },
+    { en: "Keine Eile.", py: "카이네 아일레.", ko: "급한 거 아니에요." },
+    { en: "Ich schaue nach und melde mich.", py: "이히 샤우에 나흐 운트 멜데 미히.", ko: "확인하고 다시 알려드릴게요." },
+    { en: "Sag Bescheid, wenn du was brauchst.", py: "작 베샤이트, 벤 두 바스 브라우흐스트.", ko: "필요한 거 있으면 말해요." },
+    { en: "Sorry, ich habe heute total viel zu tun.", py: "소리, 이히 하베 호이테 토탈 필 추 툰.", ko: "미안해요, 오늘 일이 너무 많아서요." },
+    { en: "Danke, du hast mich gerettet!", py: "당케, 두 하스트 미히 게레테트!", ko: "고마워요, 덕분에 살았어요!" },
+  ]},
+  { title: "회의 전후 가벼운 말", sub: "Vor und nach dem Meeting", items: [
+    { en: "Findet das Meeting noch statt?", py: "핀데트 다스 미팅 노흐 슈타트?", ko: "이 회의 그대로 하는 거죠?" },
+    { en: "Sorry, ich bin spät dran. Das letzte Meeting hat länger gedauert.", py: "소리, 이히 빈 슈페트 드란. 다스 레츠테 미팅 하트 렝어 게다우에르트.", ko: "늦어서 미안해요, 앞 회의가 길어졌어요." },
+    { en: "Du bist stummgeschaltet.", py: "두 비스트 슈툼게샬테트.", ko: "음소거 되어 있어요.", note: "온라인 회의 단골 멘트" },
+    { en: "Das war ein gutes Meeting.", py: "다스 바 아인 구테스 미팅.", ko: "오늘 회의 알찼네요." },
+    { en: "Lass uns bei einem Kaffee weiterreden.", py: "라스 운스 바이 아이넴 카페 바이터레덴.", ko: "커피 한잔하면서 계속 얘기해요." },
+    { en: "Ich schicke dir später das Protokoll.", py: "이히 시케 디어 슈페터 다스 프로토콜.", ko: "회의록은 이따 보내드릴게요." },
+  ]},
+  { title: "점심·커피·퇴근", sub: "Mittag, Kaffee, Feierabend", items: [
+    { en: "Gehen wir zusammen Mittag essen?", py: "게엔 비어 추잠멘 미탁 에센?", ko: "점심 같이 먹을래요?" },
+    { en: "Worauf hast du Lust?", py: "보라우프 하스트 두 루스트?", ko: "뭐 먹고 싶어요?" },
+    { en: "Mir ist alles recht.", py: "미어 이스트 알레스 레히트.", ko: "저는 아무거나 좋아요." },
+    { en: "Kaffeepause?", py: "카페파우제?", ko: "커피 한잔할래요?" },
+    { en: "Heute lade ich dich ein.", py: "호이테 라데 이히 디히 아인.", ko: "오늘은 제가 살게요." },
+    { en: "Machst du schon Feierabend?", py: "마흐스트 두 숀 파이어아벤트?", ko: "퇴근하세요?" },
+    { en: "Machen wir Schluss für heute.", py: "마헨 비어 슐루스 퓌어 호이테.", ko: "오늘은 여기까지 해요." },
+  ]},
+  { title: "칭찬·응원·감사", sub: "Loben und Mut machen", items: [
+    { en: "Super Präsentation!", py: "주퍼 프레젠타치온!", ko: "발표 정말 잘했어요!" },
+    { en: "Das hast du super gemacht!", py: "다스 하스트 두 주퍼 게마흐트!", ko: "완벽했어요!" },
+    { en: "Viel Erfolg heute! Du schaffst das.", py: "필 에어폴크 호이테! 두 샤프스트 다스.", ko: "오늘 잘하세요! 할 수 있어요.", note: "발표 앞둔 동료에게" },
+    { en: "Danke für deine Hilfe heute.", py: "당케 퓌어 다이네 힐페 호이테.", ko: "오늘 도와줘서 고마워요." },
+    { en: "Ich schulde dir was.", py: "이히 슐데 디어 바스.", ko: "신세 졌어요, 다음에 갚을게요." },
+    { en: "Halte durch, bald ist Freitag.", py: "할테 두르히, 발트 이스트 프라이탁.", ko: "조금만 버텨요, 곧 금요일이에요." },
+  ]},
+  { title: "가벼운 농담", sub: "Bürowitze", items: [
+    { en: "Vor dem ersten Kaffee ist mein Gehirn noch nicht im Büro.", py: "포어 뎀 에르스텐 카페 이스트 마인 게히른 노흐 니히트 임 뷔로.", ko: "커피 마시기 전엔 제 뇌가 아직 출근 안 했어요.", note: "아침에 멍할 때" },
+    { en: "Schon wieder Montag? Den hatten wir doch letzte Woche!", py: "숀 비더 몬탁? 덴 하텐 비어 도흐 레츠테 보헤!", ko: "또 월요일이에요? 지난주에도 있었던 것 같은데." },
+    { en: "Ist schon Freitag?", py: "이스트 숀 프라이탁?", ko: "아직 금요일 아니에요?", note: "월요일·화요일에 하면 더 웃겨요" },
+    { en: "Das Meeting hätte auch eine E-Mail sein können.", py: "다스 미팅 헤테 아우흐 아이네 이메일 자인 쾬넨.", ko: "이 회의, 이메일 한 통이면 됐을 것 같은데요.", note: "친한 동료끼리만, 회의 끝나고 조용히" },
+    { en: "Der Drucker hasst mich.", py: "데어 드루커 하스트 미히.", ko: "프린터가 저를 싫어하나 봐요." },
+    { en: "Hast du es schon mal aus- und wieder eingeschaltet?", py: "하스트 두 에스 숀 말 아우스 운트 비더 아인게샬테트?", ko: "껐다 켜봤어요?", note: "IT·자동화 업계 국민 농담. 장비가 이상할 때" },
+    { en: "Beim Test hat es noch funktioniert!", py: "바임 테스트 하트 에스 노흐 풍크치오니어트!", ko: "테스트할 땐 잘 됐는데요!", note: "현장에서 문제 생겼을 때 엔지니어끼리 공감 농담" },
+    { en: "Meine SPS ist zuverlässiger als mein Wecker.", py: "마이네 에스페에스 이스트 추페어레시거 알스 마인 베커.", ko: "제 PLC가 제 알람시계보다 더 믿음직해요.", note: "지각했을 때 · SPS = 독일어로 PLC" },
+    { en: "Die Frage beantworte ich nach dem Mittagessen. Mein Kopf macht gerade Pause.", py: "디 프라게 베안트보르테 이히 나흐 뎀 미탁에센. 마인 코프 마흐트 게라데 파우제.", ko: "그 질문은 점심 먹고 답할게요. 지금 뇌가 점심시간이라서요.", note: "점심 직전 회의에서" },
+  ]},
+  { title: "농담에 반응하기", sub: "Auf Witze reagieren", items: [
+    { en: "Haha, der war gut!", py: "하하, 데어 바 구트!", ko: "하하, 그거 웃기네요!" },
+    { en: "Wem sagst du das!", py: "벰 작스트 두 다스!", ko: "그러니까요! (완전 공감)" },
+    { en: "Echt jetzt? Nicht dein Ernst!", py: "에히트 예츠트? 니히트 다인 에른스트!", ko: "진짜요? 말도 안 돼!" },
+    { en: "War nur Spaß.", py: "바 누어 슈파스.", ko: "농담이에요.", note: "내 농담이 안 통했을 때" },
+    { en: "Du hast meinen Tag gerettet.", py: "두 하스트 마이넨 탁 게레테트.", ko: "덕분에 오늘 기분 좋아졌어요." },
+  ]},
+];
+
 /* ───────────── 저장소 (이 브라우저에만) ───────────── */
 const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
@@ -1023,11 +1092,12 @@ function render() {
   document.getElementById('panel-phonics').innerHTML = phonicsHTML();
   document.getElementById('panel-phrases').innerHTML = groupsHTML(PHRASES);
   document.getElementById('panel-soften').innerHTML = groupsHTML(SOFTEN);
+  document.getElementById('panel-office').innerHTML = groupsHTML(OFFICE);
 
   document.getElementById('panel-vocab').innerHTML = vocabHTML();
   document.getElementById('panel-study').innerHTML = studyHTML();
 
-  const all = [...PHRASES, ...SOFTEN, ...VOCAB_BASE, ...STUDY.flatMap(d => d.groups)].flatMap(g => g.items);
+  const all = [...PHRASES, ...SOFTEN, ...OFFICE, ...VOCAB_BASE, ...STUDY.flatMap(d => d.groups)].flatMap(g => g.items);
   const starredItems = all.filter((it, i, arr) => stars.has(keyOf(it)) && arr.findIndex(x => keyOf(x) === keyOf(it)) === i);
   document.getElementById('panel-starred').innerHTML = groupsHTML([{ title: '즐겨찾기', sub: '발표 전에 빠르게 훑어보기', items: starredItems, empty: '☆를 눌러 자주 볼 문장을 모아두세요.' }]);
 
