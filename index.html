@@ -200,6 +200,7 @@
       <button data-tab="phonics">발음 규칙</button>
       <button data-tab="soften">공손하게 말하기</button>
       <button data-tab="vocab">업무 단어</button>
+      <button data-tab="calls">컨퍼런스콜</button>
       <button data-tab="office">회사 대화·농담</button>
       <button data-tab="starred">★ 즐겨찾기</button>
       <button data-tab="script">작문 연습</button>
@@ -218,6 +219,7 @@
     <section class="panel" id="panel-phonics"></section>
     <section class="panel" id="panel-soften"></section>
     <section class="panel" id="panel-vocab"></section>
+    <section class="panel" id="panel-calls"></section>
     <section class="panel" id="panel-office"></section>
     <section class="panel" id="panel-starred"></section>
     <section class="panel" id="panel-study"></section>
@@ -933,6 +935,121 @@ const STUDY = [
   ]},
 ];
 
+// 컨퍼런스콜: 온라인·전화 회의에서 상황별로 바로 꺼내 쓰는 문장
+const CALLS = [
+  { title: "1. 인사 & 회의 시작", sub: "Begrüßung & Start", items: [
+    { en: "Hallo zusammen, danke, dass Sie heute dabei sind.", py: "할로 추잠멘, 당케, 다스 지 호이테 다바이 진트.", ko: "여러분 안녕하세요, 오늘 콜에 참석해 주셔서 감사합니다." },
+    { en: "Hier ist ___ von Phoenix Contact Korea.", py: "히어 이스트 ___ 폰 푀닉스 콘탁트 코레아.", ko: "피닉스컨택트 코리아의 ___입니다.", note: "전화·온라인에서 자기소개할 때" },
+    { en: "Wer ist gerade dazugekommen?", py: "베어 이스트 게라데 다추게코멘?", ko: "방금 누가 들어오셨나요?", note: "입장 알림 소리가 났을 때" },
+    { en: "Sind alle da, oder fehlt noch jemand?", py: "진트 알레 다, 오더 펠트 노흐 예만트?", ko: "다 오셨나요, 아니면 아직 안 오신 분 있나요?" },
+    { en: "Herr Kim kommt ein paar Minuten später dazu.", py: "헤어 킴 콤트 아인 파 미누텐 슈페터 다추.", ko: "김 매니저님은 몇 분 늦게 들어오십니다.", note: "성만 바꿔서 쓰세요 (여성은 Frau)" },
+    { en: "Fangen wir mit einer kurzen Vorstellung an.", py: "팡엔 비어 미트 아이너 쿠르첸 포어슈텔룽 안.", ko: "간단한 자기소개부터 시작하죠." },
+    { en: "Das Ziel des heutigen Meetings ist ___.", py: "다스 칠 데스 호이티겐 미팅스 이스트 ___.", ko: "오늘 콜의 목표는 ___입니다." },
+    { en: "Wir haben heute drei Themen auf der Agenda.", py: "비어 하벤 호이테 드라이 테멘 아우프 데어 아겐다.", ko: "오늘 안건은 세 가지입니다." },
+    { en: "Wir haben 30 Minuten, also fangen wir direkt an.", py: "비어 하벤 드라이시히 미누텐, 알조 팡엔 비어 디렉트 안.", ko: "30분밖에 없으니 바로 본론으로 들어가겠습니다." },
+    { en: "Darf ich das Meeting aufzeichnen?", py: "다르프 이히 다스 미팅 아우프차이히넨?", ko: "이 콜을 녹화해도 괜찮을까요?", note: "녹화 전에 꼭 먼저 물어보기" },
+    { en: "Wer kann heute das Protokoll schreiben?", py: "베어 칸 호이테 다스 프로토콜 슈라이벤?", ko: "오늘 회의록은 누가 맡아 주실 수 있나요?" },
+  ]},
+  { title: "2. 소리·화면·연결 문제", sub: "Ton, Bild & Verbindung", items: [
+    { en: "Können Sie mich jetzt hören?", py: "쾬넨 지 미히 예츠트 회렌?", ko: "이제 제 목소리 들리세요?" },
+    { en: "Ich höre Sie laut und deutlich.", py: "이히 회레 지 라우트 운트 도이틀리히.", ko: "아주 또렷하게 잘 들립니다." },
+    { en: "Der Ton ist etwas abgehackt.", py: "데어 톤 이스트 에트바스 압게하크트.", ko: "소리가 조금 끊겨요." },
+    { en: "Es gibt ein Echo in der Leitung.", py: "에스 깁트 아인 에코 인 데어 라이퉁.", ko: "소리가 울려요." },
+    { en: "Könnten Sie bitte etwas lauter sprechen?", py: "쾬텐 지 비테 에트바스 라우터 슈프레헨?", ko: "조금만 더 크게 말씀해 주시겠어요?" },
+    { en: "Bitte schalten Sie Ihr Mikrofon stumm, wenn Sie nicht sprechen.", py: "비테 샬텐 지 이어 미크로폰 슈툼, 벤 지 니히트 슈프레헨.", ko: "말씀 안 하실 때는 마이크를 꺼 주시겠어요?" },
+    { en: "Entschuldigung, ich war stummgeschaltet.", py: "엔트슐디궁, 이히 바 슈툼게샬테트.", ko: "죄송해요, 음소거 상태였네요." },
+    { en: "Ich teile kurz meinen Bildschirm.", py: "이히 타일레 쿠르츠 마이넨 빌트시름.", ko: "제 화면을 공유하겠습니다." },
+    { en: "Sehen Sie jetzt die Folien?", py: "제엔 지 예츠트 디 폴리엔?", ko: "이제 슬라이드 보이세요?" },
+    { en: "Ihr Bildschirm ist wohl eingefroren.", py: "이어 빌트시름 이스트 볼 아인게프로렌.", ko: "화면이 멈춘 것 같아요." },
+    { en: "Meine Verbindung ist instabil. Ich wähle mich neu ein.", py: "마이네 페어빈둥 이스트 인슈타빌. 이히 벨레 미히 노이 아인.", ko: "연결이 불안정해서 나갔다가 다시 들어올게요." },
+    { en: "Entschuldigung, ich war kurz weg. Was habe ich verpasst?", py: "엔트슐디궁, 이히 바 쿠르츠 벡. 바스 하베 이히 페어파스트?", ko: "죄송해요, 연결이 끊겼었어요. 제가 놓친 내용이 뭐죠?" },
+  ]},
+  { title: "3. 진행 & 전환", sub: "Moderation & Übergänge", items: [
+    { en: "Beginnen wir mit dem ersten Thema.", py: "베기넨 비어 미트 뎀 에르스텐 테마.", ko: "첫 번째 안건부터 시작하겠습니다." },
+    { en: "Ich übergebe das Wort an ___.", py: "이히 위버게베 다스 보르트 안 ___.", ko: "___님께 넘기겠습니다.", note: "발언권을 넘길 때" },
+    { en: "Könnten Sie uns kurz den Stand zu ___ geben?", py: "쾬텐 지 운스 쿠르츠 덴 슈탄트 추 ___ 게벤?", ko: "___ 진행 상황을 간단히 공유해 주시겠어요?" },
+    { en: "Wenn es keine Fragen mehr gibt, kommen wir zum nächsten Punkt.", py: "벤 에스 카이네 프라겐 메어 깁트, 코멘 비어 춤 네히스텐 풍크트.", ko: "더 의견 없으시면 다음 안건으로 넘어가겠습니다." },
+    { en: "Darauf kommen wir am Ende zurück.", py: "다라우프 코멘 비어 암 엔데 추뤼크.", ko: "이 건은 마지막에 다시 얘기하죠." },
+    { en: "Ich glaube, wir kommen vom Thema ab.", py: "이히 글라우베, 비어 코멘 폼 테마 압.", ko: "얘기가 주제에서 조금 벗어난 것 같습니다." },
+    { en: "Die Details besprechen wir in einem separaten Termin.", py: "디 데타이스 베슈프레헨 비어 인 아이넴 제파라텐 테르민.", ko: "자세한 내용은 따로 콜을 잡아서 얘기하죠." },
+    { en: "Entschuldigung, darf ich kurz etwas ergänzen?", py: "엔트슐디궁, 다르프 이히 쿠르츠 에트바스 에어겐첸?", ko: "말씀 중에 죄송하지만, 하나 덧붙여도 될까요?" },
+    { en: "Bitte, sprechen Sie zuerst.", py: "비테, 슈프레헨 지 추에르스트.", ko: "먼저 말씀하세요.", note: "두 사람이 동시에 말했을 때" },
+    { en: "Wir haben noch etwa zehn Minuten.", py: "비어 하벤 노흐 에트바 첸 미누텐.", ko: "10분 정도 남았습니다." },
+  ]},
+  { title: "4. 의견 제시", sub: "Meinung äußern", items: [
+    { en: "Meiner Meinung nach ___.", py: "마이너 마이눙 나흐 ___.", ko: "제 생각에는 ___." },
+    { en: "Aus technischer Sicht ___.", py: "아우스 테히니셔 지히트 ___.", ko: "기술적인 관점에서 보면 ___.", note: "기술 얘기를 꺼낼 때" },
+    { en: "Nach unserer Erfahrung in Korea ___.", py: "나흐 운저러 에어파룽 인 코레아 ___.", ko: "한국에서의 경험으로 보면 ___.", note: "본사·해외 지사와 얘기할 때 유용해요" },
+    { en: "Ich schlage vor, dass wir ___.", py: "이히 슐라게 포어, 다스 비어 ___.", ko: "___하는 것을 제안드립니다." },
+    { en: "Wie wäre es mit ___?", py: "비 베레 에스 미트 ___?", ko: "___은 어떨까요?" },
+    { en: "Eine Möglichkeit wäre ___.", py: "아이네 뫼클리히카이트 베레 ___.", ko: "한 가지 방법은 ___하는 것입니다." },
+    { en: "Ich denke, das Hauptproblem ist ___.", py: "이히 뎅케, 다스 하우프트프로블렘 이스트 ___.", ko: "가장 큰 문제는 ___인 것 같습니다." },
+    { en: "Dem Kunden geht es vor allem um den Preis.", py: "뎀 쿤덴 게트 에스 포어 알렘 움 덴 프라이스.", ko: "고객이 가장 걱정하는 부분은 가격입니다.", note: "der Preis 자리에 die Lieferzeit(납기), die Qualität(품질)를 넣어 연습해 보세요" },
+    { en: "Was denken Sie darüber?", py: "바스 뎅켄 지 다뤼버?", ko: "이 부분 어떻게 생각하세요?" },
+    { en: "___, was ist Ihre Meinung dazu?", py: "___, 바스 이스트 이어레 마이눙 다추?", ko: "___님 의견을 듣고 싶습니다.", note: "조용한 참석자에게 말을 걸 때" },
+  ]},
+  { title: "5. 동의 & 반대", sub: "Zustimmen & widersprechen", items: [
+    { en: "Ich stimme voll und ganz zu.", py: "이히 슈팀메 폴 운트 간츠 추.", ko: "전적으로 동의합니다." },
+    { en: "Das ergibt Sinn.", py: "다스 에어깁트 진.", ko: "일리가 있네요." },
+    { en: "Das passt für uns.", py: "다스 파스트 퓌어 운스.", ko: "저희는 그렇게 해도 좋습니다." },
+    { en: "Grundsätzlich stimme ich zu, aber ___.", py: "그룬트제츨리히 슈팀메 이히 추, 아버 ___.", ko: "전반적으로는 동의하지만, ___." },
+    { en: "Ich verstehe Sie, aber ich sehe das etwas anders.", py: "이히 페어슈테에 지, 아버 이히 제에 다스 에트바스 안더스.", ko: "무슨 말씀인지는 알겠지만, 저는 조금 다르게 봅니다.", note: "부드럽게 반대할 때" },
+    { en: "Ich bin nicht sicher, ob das für unseren Markt passt.", py: "이히 빈 니히트 지허, 옵 다스 퓌어 운저렌 마르크트 파스트.", ko: "저희 시장에는 맞을지 잘 모르겠습니다.", note: "No라고 바로 말하지 않고 돌려 말하기" },
+    { en: "Ich habe dazu Bedenken.", py: "이히 하베 다추 베뎅켄.", ko: "한 가지 걱정되는 점이 있습니다." },
+    { en: "Das ist leider nicht möglich.", py: "다스 이스트 라이더 니히트 뫼클리히.", ko: "죄송하지만 그건 어렵습니다." },
+    { en: "Können wir einen Kompromiss finden?", py: "쾬넨 비어 아이넨 콤프로미스 핀덴?", ko: "중간 지점을 찾을 수 있을까요?" },
+    { en: "Sind alle damit einverstanden?", py: "진트 알레 다미트 아인페어슈탄덴?", ko: "모두 동의하시나요?" },
+  ]},
+  { title: "6. 질문 & 확인", sub: "Fragen & nachfragen", items: [
+    { en: "Entschuldigung, das habe ich nicht verstanden.", py: "엔트슐디궁, 다스 하베 이히 니히트 페어슈탄덴.", ko: "죄송해요, 잘 못 들었습니다." },
+    { en: "Könnten Sie das bitte etwas langsamer wiederholen?", py: "쾬텐 지 다스 비테 에트바스 랑자머 비더홀렌?", ko: "조금만 천천히 다시 말씀해 주시겠어요?" },
+    { en: "Was meinen Sie mit ___?", py: "바스 마이넨 지 미트 ___?", ko: "___이 무슨 뜻인가요?" },
+    { en: "Ich möchte kurz prüfen, ob ich das richtig verstanden habe.", py: "이히 뫼히테 쿠르츠 프뤼펜, 옵 이히 다스 리히티히 페어슈탄덴 하베.", ko: "제가 맞게 이해했는지 확인할게요." },
+    { en: "Sie meinen also, dass ___, richtig?", py: "지 마이넨 알조, 다스 ___, 리히티히?", ko: "그러니까 ___라는 말씀이시죠?" },
+    { en: "Könnten Sie das genauer erklären?", py: "쾬텐 지 다스 게나우어 에어클레렌?", ko: "좀 더 자세히 설명해 주시겠어요?" },
+    { en: "Könnten Sie das in den Chat schreiben?", py: "쾬텐 지 다스 인 덴 챗 슈라이벤?", ko: "채팅창에 적어 주시겠어요?", note: "숫자, 이름, 품번을 못 알아들었을 때 좋아요" },
+    { en: "Wer ist dafür zuständig?", py: "베어 이스트 다퓌어 추슈텐디히?", ko: "이 건은 누가 담당하시나요?" },
+    { en: "Wie ist der aktuelle Stand?", py: "비 이스트 데어 악투엘레 슈탄트?", ko: "현재 상황이 어떤가요?" },
+    { en: "Ist das für alle klar?", py: "이스트 다스 퓌어 알레 클라?", ko: "모두 이해되셨나요?" },
+  ]},
+  { title: "7. 일정 & 납기 조율", sub: "Termine & Lieferzeiten", items: [
+    { en: "Bis wann brauchen Sie das?", py: "비스 반 브라우헨 지 다스?", ko: "언제까지 필요하세요?" },
+    { en: "Können Sie es mir bis Freitag schicken?", py: "쾬넨 지 에스 미어 비스 프라이탁 시켄?", ko: "금요일까지 보내주실 수 있나요?" },
+    { en: "Wie lang ist die aktuelle Lieferzeit?", py: "비 랑 이스트 디 악투엘레 리퍼차이트?", ko: "현재 납기가 얼마나 걸리나요?", note: "die Lieferzeit = 납기" },
+    { en: "Können wir die Lieferung beschleunigen?", py: "쾬넨 비어 디 리퍼룽 베슐로이니겐?", ko: "납기를 앞당길 방법이 있을까요?" },
+    { en: "Der Kunde wartet auf unsere Antwort.", py: "데어 쿤데 바르테트 아우프 운저레 안트보르트.", ko: "고객이 저희 답변을 기다리고 있습니다." },
+    { en: "Wir liegen im Zeitplan.", py: "비어 리겐 임 차이트플란.", ko: "일정대로 진행되고 있습니다." },
+    { en: "Wir sind etwa eine Woche im Verzug.", py: "비어 진트 에트바 아이네 보헤 임 페어추크.", ko: "일정보다 일주일 정도 늦어지고 있습니다." },
+    { en: "Wir brauchen noch etwas Zeit.", py: "비어 브라우헨 노흐 에트바스 차이트.", ko: "시간이 조금 더 필요합니다." },
+    { en: "Passt Ihnen nächsten Dienstag um 16 Uhr koreanischer Zeit?", py: "파스트 이넨 네히스텐 딘스탁 움 제히첸 우어 코레아니셔 차이트?", ko: "다음 주 화요일 한국 시간 오후 4시 괜찮으세요?", note: "시차가 있으니 어느 나라 시간인지 꼭 말하기" },
+    { en: "Können wir das Meeting auf einen anderen Tag verschieben?", py: "쾬넨 비어 다스 미팅 아우프 아이넨 안더렌 탁 페어시벤?", ko: "콜을 다른 날로 옮길 수 있을까요?" },
+  ]},
+  { title: "8. 곤란한 상황 대응", sub: "Schwierige Situationen", items: [
+    { en: "Das kann ich gerade nicht beantworten, aber ich kläre das.", py: "다스 칸 이히 게라데 니히트 베안트보르텐, 아버 이히 클레레 다스.", ko: "지금 바로 답드리긴 어렵지만 알아보겠습니다." },
+    { en: "Das muss ich zuerst mit meinem Team klären.", py: "다스 무스 이히 추에르스트 미트 마이넴 팀 클레렌.", ko: "먼저 팀과 확인해 봐야 합니다.", note: "그 자리에서 바로 약속하기 어려울 때" },
+    { en: "Ich melde mich bis morgen bei Ihnen.", py: "이히 멜데 미히 비스 모르겐 바이 이넨.", ko: "내일까지 답변드리겠습니다." },
+    { en: "Wir entschuldigen uns für die Unannehmlichkeiten.", py: "비어 엔트슐디겐 운스 퓌어 디 운안넴리히카이텐.", ko: "불편을 드려 죄송합니다." },
+    { en: "Wir untersuchen gerade die Ursache.", py: "비어 운터주헨 게라데 디 우어자헤.", ko: "원인을 확인하고 있습니다." },
+    { en: "Wir brauchen Unterstützung von der Zentrale.", py: "비어 브라우헨 운터슈튀충 폰 데어 첸트랄레.", ko: "본사의 지원이 필요합니다." },
+    { en: "Das ist für unseren Kunden dringend.", py: "다스 이스트 퓌어 운저렌 쿤덴 드링엔트.", ko: "고객 쪽에서 급한 건입니다." },
+    { en: "Konzentrieren wir uns auf die Lösung.", py: "콘첸트리렌 비어 운스 아우프 디 뢰중.", ko: "해결 방법에 집중합시다." },
+    { en: "Einen Moment bitte, ich suche kurz die Datei.", py: "아이넨 모멘트 비테, 이히 주헤 쿠르츠 디 다타이.", ko: "파일 찾을 동안 잠시만 기다려 주시겠어요?" },
+    { en: "Ich muss leider ins nächste Meeting.", py: "이히 무스 라이더 인스 네히스테 미팅.", ko: "죄송하지만 다른 회의가 있어서 먼저 나가야 합니다." },
+  ]},
+  { title: "9. 정리 & 마무리", sub: "Zusammenfassung & Abschluss", items: [
+    { en: "Ich fasse kurz zusammen, was wir vereinbart haben.", py: "이히 파세 쿠르츠 추잠멘, 바스 비어 페어아인바르트 하벤.", ko: "합의한 내용을 정리하겠습니다." },
+    { en: "Die nächsten Schritte sind ___.", py: "디 네히스텐 슈리테 진트 ___.", ko: "다음 단계는 ___입니다." },
+    { en: "___ kümmert sich bis nächste Woche darum.", py: "___ 퀴머트 지히 비스 네히스테 보헤 다룸.", ko: "이 건은 ___님이 다음 주까지 처리하겠습니다.", note: "누가, 언제까지 할지 말로 확인하기" },
+    { en: "Habe ich etwas vergessen?", py: "하베 이히 에트바스 페어게센?", ko: "제가 빠뜨린 게 있나요?", note: "정리한 다음에 한마디" },
+    { en: "Gibt es noch weitere Themen?", py: "깁트 에스 노흐 바이테레 테멘?", ko: "더 논의하고 싶은 내용 있으신가요?" },
+    { en: "Ich schicke nach dem Meeting eine Zusammenfassung per E-Mail.", py: "이히 시케 나흐 뎀 미팅 아이네 추잠멘파숭 페어 이메일.", ko: "콜 끝나고 요약해서 이메일로 보내드리겠습니다." },
+    { en: "Sprechen wir nächste Woche noch einmal.", py: "슈프레헨 비어 네히스테 보헤 노흐 아인말.", ko: "다음 주에 후속 콜을 하시죠." },
+    { en: "Ich schicke die Einladung.", py: "이히 시케 디 아인라둥.", ko: "제가 회의 초대를 보내겠습니다." },
+    { en: "Dann machen wir heute etwas früher Schluss.", py: "단 마헨 비어 호이테 에트바스 프뤼어 슐루스.", ko: "오늘은 조금 일찍 끝내겠습니다.", note: "예정보다 일찍 끝날 때" },
+    { en: "Vielen Dank für Ihre Zeit. Einen schönen Tag noch!", py: "필렌 당크 퓌어 이어레 차이트. 아이넨 쇠넨 탁 노흐!", ko: "모두 시간 내주셔서 감사합니다. 좋은 하루 보내세요!" },
+  ]},
+];
+
 // 회사에서 자주 쓰는 말: 업무 중 가볍게 주고받는 말과 농담
 const OFFICE = [
   { title: "출근·아침 인사", sub: "Morgens im Büro", items: [
@@ -1088,16 +1205,27 @@ function studyHTML() {
     </div>`).join('');
 }
 
+// 컨퍼런스콜: 맨 위 목차 + 상황별 묶음. 새 묶음은 CALLS에 넣으면 목차에 자동으로 들어감.
+function callsHTML() {
+  const total = CALLS.reduce((n, g) => n + g.items.length, 0);
+  return `<div class="vindex" id="cindex"><div class="vindex-head">컨퍼런스콜 구문 <small>${total}개 · 누르면 바로 이동</small></div>
+    <div class="vindex-chips">${CALLS.map((g, i) => `<a class="chip" href="#cg-${i}" data-jump="cg-${i}">${esc(g.title)} <b>${g.items.length}</b></a>`).join('')}</div>
+  </div>` + CALLS.map((g, i) => `<div class="group" id="cg-${i}"><h2>${esc(g.title)} <small>${esc(g.sub || '')}</small><a class="totop" href="#cindex" data-jump="cindex">↑ 목차</a></h2>
+    ${g.items.map(it => cardHTML(it)).join('')}
+  </div>`).join('');
+}
+
 function render() {
   document.getElementById('panel-phonics').innerHTML = phonicsHTML();
   document.getElementById('panel-phrases').innerHTML = groupsHTML(PHRASES);
   document.getElementById('panel-soften').innerHTML = groupsHTML(SOFTEN);
+  document.getElementById('panel-calls').innerHTML = callsHTML();
   document.getElementById('panel-office').innerHTML = groupsHTML(OFFICE);
 
   document.getElementById('panel-vocab').innerHTML = vocabHTML();
   document.getElementById('panel-study').innerHTML = studyHTML();
 
-  const all = [...PHRASES, ...SOFTEN, ...OFFICE, ...VOCAB_BASE, ...STUDY.flatMap(d => d.groups)].flatMap(g => g.items);
+  const all = [...PHRASES, ...SOFTEN, ...CALLS, ...OFFICE, ...VOCAB_BASE, ...STUDY.flatMap(d => d.groups)].flatMap(g => g.items);
   const starredItems = all.filter((it, i, arr) => stars.has(keyOf(it)) && arr.findIndex(x => keyOf(x) === keyOf(it)) === i);
   document.getElementById('panel-starred').innerHTML = groupsHTML([{ title: '즐겨찾기', sub: '발표 전에 빠르게 훑어보기', items: starredItems, empty: '☆를 눌러 자주 볼 문장을 모아두세요.' }]);
 
