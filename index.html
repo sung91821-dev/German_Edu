@@ -103,6 +103,7 @@
     .en { color: var(--text-strong); font-size: 1.05rem; font-weight: 600; }
     .py { color: var(--primary); font-size: 0.92rem; margin-top: 1px; }
     .ko { color: var(--muted); font-size: 0.95rem; margin-top: 2px; }
+    .src { color: var(--muted); font-size: 0.85rem; margin-top: 4px; }
     .note { color: var(--accent); font-size: 0.85rem; margin-top: 4px; }
     .ex { margin-top: 6px; padding: 6px 10px; border-left: 3px solid var(--primary); background: rgba(127,127,127,0.08); border-radius: 6px; }
     .ex-s { font-size: 0.95rem; }
@@ -202,6 +203,7 @@
       <button data-tab="vocab">업무 단어</button>
       <button data-tab="calls">컨퍼런스콜</button>
       <button data-tab="office">회사 대화·농담</button>
+      <button data-tab="quotes">드라마·영화 명대사</button>
       <button data-tab="starred">★ 즐겨찾기</button>
       <button data-tab="script">작문 연습</button>
       <button data-tab="study">개인추가공부</button>
@@ -221,6 +223,7 @@
     <section class="panel" id="panel-vocab"></section>
     <section class="panel" id="panel-calls"></section>
     <section class="panel" id="panel-office"></section>
+    <section class="panel" id="panel-quotes"></section>
     <section class="panel" id="panel-starred"></section>
     <section class="panel" id="panel-study"></section>
     <section class="panel" id="panel-script">
@@ -1117,6 +1120,36 @@ const OFFICE = [
   ]},
 ];
 
+// 드라마·영화 명대사: 독일 작품의 원래 대사. 새 대사는 py(한글 발음)와 src(작품·연도·인물)를 함께 넣기.
+const QUOTES = [
+  { title: "삶에 대하여", sub: "Leben", items: [
+    { en: "Was wir wissen, ist ein Tropfen. Was wir nicht wissen, ein Ozean.", py: "바스 비어 비센, 이스트 아인 트롭펜. 바스 비어 니히트 비센, 아인 오체안.", ko: "우리가 아는 것은 물방울 하나, 모르는 것은 바다다.", src: "드라마 다크 (Dark, 2017~2020)", w: [["wissen", "비센", "알다"], ["der Tropfen", "데어 트롭펜", "물방울"], ["der Ozean", "데어 오체안", "바다, 대양"]] },
+    { en: "Der Anfang ist das Ende. Und das Ende ist der Anfang.", py: "데어 안팡 이스트 다스 엔데. 운트 다스 엔데 이스트 데어 안팡.", ko: "시작은 끝이고, 끝은 시작이다.", src: "드라마 다크 (Dark, 2017~2020) · 노아", w: [["der Anfang", "데어 안팡", "시작"], ["das Ende", "다스 엔데", "끝"]] },
+    { en: "Zeit ist nur eine Illusion.", py: "차이트 이스트 누어 아이네 일루지온.", ko: "시간은 환상일 뿐이다.", src: "드라마 다크 (Dark, 2017~2020) · 클라우디아", w: [["die Zeit", "디 차이트", "시간"], ["nur", "누어", "단지"], ["die Illusion", "디 일루지온", "환상"]] },
+    { en: "Wahr sind nur die Erinnerungen, die wir mit uns tragen.", py: "바 진트 누어 디 에어이너룽엔, 디 비어 미트 운스 트라겐.", ko: "진짜인 것은 우리가 품고 다니는 추억뿐이다.", src: "영화 포이어창엔볼레 (Die Feuerzangenbowle, 1944)", note: "영화 마지막에 나오는 말의 첫 부분. 독일에서 연말마다 보는 고전이에요", w: [["wahr", "바", "진실한"], ["die Erinnerung", "디 에어이너룽", "추억"], ["tragen", "트라겐", "지니다, 나르다"]] },
+    { en: "Im Himmel reden alle nur über das Meer.", py: "임 힘멜 레덴 알레 누어 위버 다스 메어.", ko: "천국에서는 모두 바다 이야기만 해.", src: "영화 노킹 온 헤븐스 도어 (Knockin' on Heaven's Door, 1997)", note: "긴 대사의 앞부분이에요", w: [["der Himmel", "데어 힘멜", "하늘, 천국"], ["reden über", "레덴 위버", "~에 대해 이야기하다"], ["das Meer", "다스 메어", "바다"]] },
+    { en: "Ich weiß jetzt, was kein Engel weiß.", py: "이히 바이스 예츠트, 바스 카인 엥엘 바이스.", ko: "나는 이제 어떤 천사도 모르는 것을 안다.", src: "영화 베를린 천사의 시 (Der Himmel über Berlin, 1987) · 다미엘", w: [["jetzt", "예츠트", "지금"], ["kein", "카인", "하나도 ~ 아닌"], ["der Engel", "데어 엥엘", "천사"]] },
+    { en: "Angst essen Seele auf.", py: "앙스트 에센 젤레 아우프.", ko: "불안은 영혼을 잠식한다.", src: "영화 불안은 영혼을 잠식한다 (Angst essen Seele auf, 1974)", note: "외국인 주인공의 말투라 문법이 일부러 틀려 있어요. 바른 문장: Angst isst die Seele auf.", w: [["die Angst", "디 앙스트", "불안, 두려움"], ["aufessen", "아우프에센", "다 먹어 치우다"], ["die Seele", "디 젤레", "영혼"]] },
+  ]},
+  { title: "사람과 마음", sub: "Menschen", items: [
+    { en: "Nein, es ist für mich.", py: "나인, 에스 이스트 퓌어 미히.", ko: "아니요, 저를 위한 거예요.", src: "영화 타인의 삶 (Das Leben der Anderen, 2006) · 비즐러", note: "선물 포장을 해 드릴지 묻는 서점 직원에게 하는 마지막 대사. 실제로 가게에서 써도 되는 문장이에요", w: [["für", "퓌어", "~을 위해"], ["mich", "미히", "나를"]] },
+    { en: "Kann jemand, der diese Musik gehört hat, wirklich gehört hat, noch ein schlechter Mensch sein?", py: "칸 예만트, 데어 디제 무지크 게회르트 하트, 비르클리히 게회르트 하트, 노흐 아인 슐레히터 멘슈 자인?", ko: "이 음악을 들은 사람이, 진심으로 들은 사람이 나쁜 사람일 수 있을까?", src: "영화 타인의 삶 (Das Leben der Anderen, 2006) · 드라이만", w: [["jemand", "예만트", "누군가"], ["wirklich", "비르클리히", "정말로"], ["schlecht", "슐레히트", "나쁜"], ["der Mensch", "데어 멘슈", "사람"]] },
+    { en: "Du bist aber kein schlimmer Mann.", py: "두 비스트 아버 카인 슐리머 만.", ko: "그런데 아저씨는 나쁜 사람이 아니네요.", src: "영화 타인의 삶 (Das Leben der Anderen, 2006) · 아이", w: [["aber", "아버", "하지만, 그런데"], ["schlimm", "슐림", "나쁜, 심한"], ["der Mann", "데어 만", "남자"]] },
+  ]},
+  { title: "회사에서도 통하는 대사", sub: "Im Büro", items: [
+    { en: "Die Frage ist nicht, wie. Die Frage ist, wann.", py: "디 프라게 이스트 니히트, 비. 디 프라게 이스트, 반.", ko: "문제는 '어떻게'가 아니야. '언제'야.", src: "드라마 다크 (Dark, 2017~2020) · 미켈", note: "일정 이야기할 때 그대로 쓸 수 있어요", w: [["die Frage", "디 프라게", "질문, 문제"], ["wie", "비", "어떻게"], ["wann", "반", "언제"]] },
+    { en: "Alles andere ist Theorie.", py: "알레스 안더레 이스트 테오리.", ko: "나머지는 다 이론일 뿐이다.", src: "영화 롤라 런 (Lola rennt, 1998)", note: "'공은 둥글고 경기는 90분이다' 다음에 나오는 말. 축구 감독 헤르베르거의 말에서 왔어요", w: [["alles andere", "알레스 안더레", "나머지 전부"], ["die Theorie", "디 테오리", "이론"]] },
+    { en: "Mittler zwischen Hirn und Händen muss das Herz sein!", py: "미틀러 츠비셴 히른 운트 헨덴 무스 다스 헤르츠 자인!", ko: "머리와 손을 잇는 것은 마음이어야 한다!", src: "영화 메트로폴리스 (Metropolis, 1927)", note: "기계 도시를 그린 무성 영화의 자막이에요. 자동화 이야기에 인용하기 좋아요", w: [["der Mittler", "데어 미틀러", "중재자, 잇는 사람"], ["das Hirn", "다스 히른", "뇌, 머리"], ["die Hand", "디 한트", "손 (여럿은 Hände)"], ["das Herz", "다스 헤르츠", "심장, 마음"]] },
+    { en: "Büro ist wie Achterbahn fahren, ein ständiges Auf und Ab.", py: "뷔로 이스트 비 아흐터반 파렌, 아인 슈텐디게스 아우프 운트 압.", ko: "회사 생활은 롤러코스터 같아서 끊임없이 오르락내리락한다.", src: "드라마 슈트롬베르크 (Stromberg, 2004~2012) · 슈트롬베르크", w: [["das Büro", "다스 뷔로", "사무실"], ["die Achterbahn", "디 아흐터반", "롤러코스터"], ["ständig", "슈텐디히", "끊임없는"]] },
+    { en: "Lass das mal den Papa machen.", py: "라스 다스 말 덴 파파 마헨.", ko: "그건 아빠한테 맡겨 둬.", src: "드라마 슈트롬베르크 (Stromberg, 2004~2012) · 슈트롬베르크", note: "'내가 알아서 할게'라는 잘난 척 농담. 친한 동료에게만 쓰세요", w: [["lassen", "라센", "~하게 두다"], ["machen", "마헨", "하다"]] },
+  ]},
+  { title: "웃음이 나는 대사", sub: "Humor", items: [
+    { en: "Früher war mehr Lametta!", py: "프뤼어 바 메어 라메타!", ko: "옛날엔 반짝이 장식이 더 많았는데!", src: "TV 코미디 로리오트 (Loriot, 1978) · 호펜슈테트 할아버지", note: "'옛날이 더 좋았다'는 뜻의 농담으로 독일인이 정말 자주 써요", w: [["früher", "프뤼어", "예전에"], ["mehr", "메어", "더 많이"], ["das Lametta", "다스 라메타", "트리용 반짝이 장식"]] },
+    { en: "Mein Name ist Lohse, ich kaufe hier ein!", py: "마인 나메 이스트 로제, 이히 카우페 히어 아인!", ko: "제 이름은 로제입니다. 여기서 장을 봅니다!", src: "영화 파파 안테 포르타스 (Pappa ante portas, 1991) · 로제", note: "막 은퇴한 부장님이 슈퍼에서 회사처럼 자기소개하는 장면", w: [["der Name", "데어 나메", "이름"], ["einkaufen", "아인카우펜", "장을 보다"]] },
+    { en: "Entschuldige, das ist mein erster Ruhestand. Ich übe noch.", py: "엔트슐디게, 다스 이스트 마인 에어스터 루에슈탄트. 이히 위베 노흐.", ko: "미안, 은퇴는 처음이라서. 아직 연습 중이야.", src: "영화 파파 안테 포르타스 (Pappa ante portas, 1991) · 로제", note: "Ich übe noch.(아직 연습 중이에요)는 독일어 배울 때도 쓸 수 있어요", w: [["der Ruhestand", "데어 루에슈탄트", "은퇴 생활"], ["üben", "위벤", "연습하다"], ["noch", "노흐", "아직"]] },
+  ]},
+];
+
 /* ───────────── 저장소 (이 브라우저에만) ───────────── */
 const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
@@ -1135,10 +1168,11 @@ function cardHTML(it, opts = {}) {
   const main = it.from
     ? `<div class="pair"><div class="from">${esc(it.from)}</div><div class="arrow">→</div><div class="en">${esc(it.en)}</div></div>`
     : `<div class="en">${esc(it.en)}</div>`;
-  return `<div class="card" data-search="${esc(norm(it.en + ' ' + (it.py||'') + ' ' + it.ko + ' ' + (it.from||'') + ' ' + (it.note||'') + ' ' + (it.ex ? it.ex.join(' ') : '') + ' ' + (it.w ? it.w.flat().join(' ') : '')))}">
+  return `<div class="card" data-search="${esc(norm(it.en + ' ' + (it.py||'') + ' ' + it.ko + ' ' + (it.from||'') + ' ' + (it.src||'') + ' ' + (it.note||'') + ' ' + (it.ex ? it.ex.join(' ') : '') + ' ' + (it.w ? it.w.flat().join(' ') : '')))}">
     <div class="body">${main}
       ${it.py ? `<div class="py">${esc(it.py)}</div>` : ''}
       <div class="ko">${esc(it.ko)}</div>
+      ${it.src ? `<div class="src">🎬 ${esc(it.src)}</div>` : ''}
       ${it.note ? `<div class="note">${esc(it.note)}</div>` : ''}
       ${!it.ex && it.w ? `<div class="ex-w">${it.w.map(x => `<span class="wd"><b>${esc(x[0])}</b> <i>${esc(x[1])}</i> ${esc(x[2])}</span>`).join('')}</div>` : ''}
       ${it.ex ? `<div class="ex"><div class="ex-s"><span class="ex-tag">예문</span>${esc(it.ex[0])} <button class="exsay" data-act="say" data-text="${esc(it.ex[0])}" title="예문 듣기">🔊</button></div><div class="ex-py">${esc(it.ex[1])}</div><div class="ex-ko">${esc(it.ex[2])}</div>${it.w ? `<div class="ex-w">${it.w.map(x => `<span class="wd"><b>${esc(x[0])}</b> <i>${esc(x[1])}</i> ${esc(x[2])}</span>`).join('')}</div>` : ''}</div>` : ''}
@@ -1215,17 +1249,28 @@ function callsHTML() {
   </div>`).join('');
 }
 
+// 드라마·영화 명대사: 맨 위 목차 + 주제별 묶음. 새 묶음은 QUOTES에 넣으면 목차에 자동으로 들어감.
+function quotesHTML() {
+  const total = QUOTES.reduce((n, g) => n + g.items.length, 0);
+  return `<div class="vindex" id="qindex"><div class="vindex-head">드라마·영화 명대사 <small>${total}개 · 누르면 바로 이동</small></div>
+    <div class="vindex-chips">${QUOTES.map((g, i) => `<a class="chip" href="#qg-${i}" data-jump="qg-${i}">${esc(g.title)} <b>${g.items.length}</b></a>`).join('')}</div>
+  </div>` + QUOTES.map((g, i) => `<div class="group" id="qg-${i}"><h2>${esc(g.title)} <small>${esc(g.sub || '')}</small><a class="totop" href="#qindex" data-jump="qindex">↑ 목차</a></h2>
+    ${g.items.map(it => cardHTML(it)).join('')}
+  </div>`).join('');
+}
+
 function render() {
   document.getElementById('panel-phonics').innerHTML = phonicsHTML();
   document.getElementById('panel-phrases').innerHTML = groupsHTML(PHRASES);
   document.getElementById('panel-soften').innerHTML = groupsHTML(SOFTEN);
   document.getElementById('panel-calls').innerHTML = callsHTML();
   document.getElementById('panel-office').innerHTML = groupsHTML(OFFICE);
+  document.getElementById('panel-quotes').innerHTML = quotesHTML();
 
   document.getElementById('panel-vocab').innerHTML = vocabHTML();
   document.getElementById('panel-study').innerHTML = studyHTML();
 
-  const all = [...PHRASES, ...SOFTEN, ...CALLS, ...OFFICE, ...VOCAB_BASE, ...STUDY.flatMap(d => d.groups)].flatMap(g => g.items);
+  const all = [...PHRASES, ...SOFTEN, ...CALLS, ...OFFICE, ...QUOTES, ...VOCAB_BASE, ...STUDY.flatMap(d => d.groups)].flatMap(g => g.items);
   const starredItems = all.filter((it, i, arr) => stars.has(keyOf(it)) && arr.findIndex(x => keyOf(x) === keyOf(it)) === i);
   document.getElementById('panel-starred').innerHTML = groupsHTML([{ title: '즐겨찾기', sub: '발표 전에 빠르게 훑어보기', items: starredItems, empty: '☆를 눌러 자주 볼 문장을 모아두세요.' }]);
 
